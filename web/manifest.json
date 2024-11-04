@@ -1,6 +1,6 @@
 {
      "name": "HN Tech",
-     "short_name": "HN Tech",
+     "short_name": "hn_tech",
      "start_url": ".",
      "display": "standalone",
      "background_color": "#0175C2",
