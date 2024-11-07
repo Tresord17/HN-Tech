@@ -70,9 +70,9 @@ flutter:
   assets:
     - assets/fonts/
     - assets/images/
-    - assets/images/accessoires/
-    - assets/images/ordinateurs/
-    - assets/images/stockage/
+    #- assets/images/accessoires/
+   # - assets/images/ordinateurs/
+    #- assets/images/stockage/
     - assets/images/gaming/
 
   # An image asset can refer to one or more resolution-specific "variants", see
