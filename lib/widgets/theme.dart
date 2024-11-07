@@ -29,5 +29,7 @@ class Themes {
               iconSize: WidgetStatePropertyAll(28),
               backgroundColor: WidgetStatePropertyAll(Couleur.bleu))),
       textButtonTheme: const TextButtonThemeData(
-          style: ButtonStyle(iconColor: WidgetStatePropertyAll(Colors.white))));
+          style: ButtonStyle(
+              overlayColor: WidgetStatePropertyAll(Couleur.rouge),
+              iconColor: WidgetStatePropertyAll(Colors.white))));
 }
