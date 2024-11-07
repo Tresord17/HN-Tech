@@ -49,10 +49,11 @@ class Texte {
 }
 
 class Couleur {
-  static const bleu = Color(0xff001f4e);
+  static const bleu = Color.fromARGB(255, 0, 32, 64);
   static const jaune = Color.fromARGB(255, 255, 255, 0);
-  static const rouge = Color.fromARGB(255, 230, 60, 60);
-  static const bleuFonce = Color(0xFF010A20);
+  static const rouge = Color.fromARGB(255, 255, 64, 64);
+  static const bleuFonce = Color.fromARGB(255, 0, 16, 32);
+
   static const bleuDegrade =
       LinearGradient(colors: [Color(0xff15458c), Color(0xff001f4e)]);
   static const gris = Color(0xff707070);
