@@ -24,6 +24,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <meta name="apple-mobile-web-app-title" content="HN Tech">
+  <meta name="google-signin-client_id" content="889367477378-eqsnusltsli9ol2eifktqo8t0n8gujmh.apps.googleusercontent.com">
   <link rel="apple-touch-icon" href="icons/Icon-192.png">
 
   <!-- Favicon -->
@@ -42,5 +43,29 @@
     _flutter.loader.load({
       config: config,
     });></script>
+
+
+    <script src="https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js"></script>
+    <script type="module">
+      // Import the functions you need from the SDKs you need
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+      // TODO: Add SDKs for Firebase products that you want to use
+      // https://firebase.google.com/docs/web/setup#available-libraries
+    
+      // Your web app's Firebase configuration
+      const firebaseConfig = {
+        apiKey: "AIzaSyAEBCH7xMfihuQqXihRyzE_-fpdAz_dXdU",
+        authDomain: "hntech-dc0ed.firebaseapp.com",
+        projectId: "hntech-dc0ed",
+        storageBucket: "hntech-dc0ed.firebasestorage.app",
+        messagingSenderId: "889367477378",
+        appId: "1:889367477378:web:ef2f418e0c167f1b02089b"
+      };
+    
+      // Initialize Firebase
+      const app = initializeApp(firebaseConfig);
+    </script>
+    
 </body>
 </html>
