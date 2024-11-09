@@ -4,8 +4,12 @@ import 'package:hn_tech/routes.dart';
 import 'package:provider/provider.dart';
 
 void main() {
-  runApp(ChangeNotifierProvider(
-    create: (context) => ThemeProvider(),
+  runApp(MultiProvider(
+    providers: [
+      ChangeNotifierProvider(
+        create: (context) => ThemeProvider(),
+      )
+    ],
     child: MyApp(),
   ));
 }

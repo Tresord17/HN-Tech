@@ -28,14 +28,16 @@ class _SearchPageState extends State<PageRecherche> {
   Widget build(BuildContext context) {
     return MaPage(
         child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
       children: [
         Text(
-          "Résultats de votre recherche",
+          'Résultats de la recherche "${widget.query}"',
           style: Texte.titre,
         ),
         resultatsRecherche.isEmpty
             ? Text(
-                "Aucun resultat ne correspond à votre recherche",
+                'Aucun resultat ne correspond à votre recherche "${widget.query}"',
                 style: TextStyle(color: Couleur.rouge),
               )
             : ListeArticle(

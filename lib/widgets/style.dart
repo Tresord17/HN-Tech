@@ -1,10 +1,9 @@
 import 'package:flutter/material.dart';
 
 class Texte {
-  static const titre = TextStyle(
-      fontSize: 24, fontWeight: FontWeight.w900, fontFamily: "RobotoFlex");
+  static const titre = TextStyle(fontSize: 24, fontFamily: "RobotoBlack");
   static const sousTitre = TextStyle(
-      fontSize: 20, fontWeight: FontWeight.w800, fontFamily: "RobotoFlex");
+      fontSize: 20, fontWeight: FontWeight.bold, fontFamily: "Roboto");
   static const texteNormal =
       TextStyle(fontSize: 16, fontWeight: FontWeight.w500, height: 1.8);
   static const description = TextStyle(
@@ -13,9 +12,9 @@ class Texte {
       fontStyle: FontStyle.italic,
       fontWeight: FontWeight.w500);
   static const prix = TextStyle(
-      fontSize: 24,
+      fontSize: 18,
       fontFamily: "RobotoFlex",
-      fontWeight: FontWeight.w800,
+      fontWeight: FontWeight.w600,
       color: Couleur.rouge);
   static const piedTitre = TextStyle(
       fontSize: 20,

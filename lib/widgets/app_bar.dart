@@ -36,11 +36,14 @@ class Appbar extends StatelessWidget implements PreferredSizeWidget {
                   bouttonEntete("S'identifier", Icon(Icons.person)),
                   Searchbar(),
                   ThemeIcon(),
-                  IconButton(
-                    onPressed: () {},
-                    icon: const Icon(
-                      size: 40,
-                      Icons.shopping_cart,
+                  AnimatedScale(
+                    duration: Duration(microseconds: 500),
+                    scale: 1.5,
+                    child: IconButton(
+                      onPressed: () {},
+                      icon: const Icon(
+                        Icons.shopping_cart,
+                      ),
                     ),
                   ),
                 ],

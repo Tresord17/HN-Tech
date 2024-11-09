@@ -2,9 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:hn_tech/pages/search_page.dart';
 import 'package:hn_tech/widgets/style.dart';
 
-class Searchbar extends StatelessWidget {
+class Searchbar extends StatefulWidget {
   const Searchbar({super.key});
 
+  @override
+  State<Searchbar> createState() => _SearchbarState();
+}
+
+class _SearchbarState extends State<Searchbar> {
   @override
   Widget build(BuildContext context) {
     double largeurEcran = MediaQuery.of(context).size.width;
@@ -15,6 +20,13 @@ class Searchbar extends StatelessWidget {
       child: TextField(
         onChanged: (text) {
           saisi = text;
+        },
+        onSubmitted: (saisi) {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+                builder: (context) => PageRecherche(query: saisi)),
+          );
         },
         decoration: InputDecoration(
             hintText: "Tapez une recherche ici",
