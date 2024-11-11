@@ -1,21 +1,26 @@
 import 'package:flutter/material.dart';
 
 class Texte {
-  static const titre = TextStyle(fontSize: 24, fontFamily: "RobotoBlack");
+  static const titre = TextStyle(fontSize: 24, fontWeight: FontWeight.bold);
   static const sousTitre = TextStyle(
-      fontSize: 20, fontWeight: FontWeight.bold, fontFamily: "Roboto");
+      fontSize: 20, fontWeight: FontWeight.w500, fontFamily: "Roboto");
   static const texteNormal =
       TextStyle(fontSize: 16, fontWeight: FontWeight.w500, height: 1.8);
+  static const texteBlanc = TextStyle(
+      fontSize: 16,
+      fontWeight: FontWeight.w500,
+      height: 1.8,
+      color: Colors.white);
   static const description = TextStyle(
       fontSize: 14,
       fontFamily: "RobotoSerif",
       fontStyle: FontStyle.italic,
       fontWeight: FontWeight.w500);
   static const prix = TextStyle(
-      fontSize: 18,
-      fontFamily: "RobotoFlex",
+      fontSize: 24,
+      fontFamily: "RobotoBold",
       fontWeight: FontWeight.w600,
-      color: Couleur.rouge);
+      color: Couleur.bleuClair);
   static const piedTitre = TextStyle(
       fontSize: 20,
       fontWeight: FontWeight.bold,
@@ -52,11 +57,12 @@ class Couleur {
   static const jaune = Color.fromARGB(255, 255, 255, 0);
   static const rouge = Color.fromARGB(255, 255, 64, 64);
   static const bleuFonce = Color.fromARGB(255, 0, 16, 32);
+  static const bleuClair = Color.fromARGB(255, 0, 64, 255);
 
   static const bleuDegrade =
       LinearGradient(colors: [Color(0xff15458c), Color(0xff001f4e)]);
   static const gris = Color(0xff707070);
-  static const bleu20 = Color.fromARGB(48, 37, 66, 132);
+  static const bleu20 = Color.fromARGB(64, 0, 32, 64);
 }
 
 class TexteS {

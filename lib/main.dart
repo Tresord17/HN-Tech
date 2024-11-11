@@ -20,7 +20,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      initialRoute: RouteGenerator.pageAccueil,
+      initialRoute: RouteGenerator.article,
       onGenerateRoute: RouteGenerator.generateRoute,
       title: 'HN Tech',
       debugShowCheckedModeBanner: false,

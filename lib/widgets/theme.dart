@@ -15,7 +15,7 @@ class Themes {
               backgroundColor: WidgetStatePropertyAll(Couleur.bleu))),
       textButtonTheme: const TextButtonThemeData(
           style: ButtonStyle(
-              overlayColor: WidgetStatePropertyAll(Couleur.rouge),
+              overlayColor: WidgetStatePropertyAll(Couleur.bleu20),
               iconColor: WidgetStatePropertyAll(Colors.white))));
   static final themeSombre = ThemeData(
       useMaterial3: true,
