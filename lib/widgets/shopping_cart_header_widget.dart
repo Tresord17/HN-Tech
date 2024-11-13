@@ -19,12 +19,6 @@ class ShoppingCartHeader extends StatelessWidget {
                  ),
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal:20,vertical: 10 ),
-          child: Row(
-            children: [
-              Text("Panier",
-              style:TextStyle(fontSize: 32))
-            ],
-          ),
         ),
       ),
     );

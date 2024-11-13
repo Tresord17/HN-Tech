@@ -1,11 +1,49 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:hn_tech/backend/auth.dart';
+import 'package:hn_tech/routes.dart';
 
-class LoginPage extends StatelessWidget {
+class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
 
   @override
+  State<LoginPage> createState() => _LoginPageState();
+}
+
+class _LoginPageState extends State<LoginPage> {
+  AuthService authService = AuthService();
+  TextEditingController emailID = TextEditingController();
+  TextEditingController password = TextEditingController();
+
+  // Méthode pour afficher un message d'erreur
+  void _showError(String message) {
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Erreur'),
+        content: Text(message),
+        actions: <Widget>[
+          TextButton(
+            onPressed: () {
+              Navigator.of(context).pop();
+            },
+            child: const Text('OK'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  @override
+  void dispose() {
+    emailID.dispose();
+    password.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    // Détecte la taille de l'écran pour adapter la mise en page
     final bool isWideScreen = MediaQuery.of(context).size.width > 800;
 
     return Scaffold(
@@ -24,7 +62,7 @@ class LoginPage extends StatelessWidget {
                     color: Colors.grey.withOpacity(0.5),
                     spreadRadius: 5,
                     blurRadius: 10,
-                    offset: Offset(0, 3),
+                    offset: const Offset(0, 3),
                   ),
                 ],
               ),
@@ -32,7 +70,7 @@ class LoginPage extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
+                  const Text(
                     'Bienvenue',
                     style: TextStyle(
                       fontSize: 32,
@@ -40,7 +78,7 @@ class LoginPage extends StatelessWidget {
                       color: Colors.blueAccent,
                     ),
                   ),
-                  SizedBox(height: 8),
+                  const SizedBox(height: 8),
                   Text(
                     'Connectez-vous pour continuer',
                     style: TextStyle(
@@ -48,63 +86,106 @@ class LoginPage extends StatelessWidget {
                       color: Colors.grey[700],
                     ),
                   ),
-                  SizedBox(height: 24),
+                  const SizedBox(height: 24),
+                  // Champ "Email"
                   TextField(
+                    controller: emailID,
                     decoration: InputDecoration(
                       labelText: 'Email',
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(8),
                       ),
-                      prefixIcon: Icon(Icons.email),
+                      prefixIcon: const Icon(Icons.email),
                     ),
                   ),
-                  SizedBox(height: 16),
+                  const SizedBox(height: 16),
+                  // Champ "Mot de passe"
                   TextField(
+                    controller: password,
                     obscureText: true,
                     decoration: InputDecoration(
                       labelText: 'Mot de passe',
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(8),
                       ),
-                      prefixIcon: Icon(Icons.lock),
+                      prefixIcon: const Icon(Icons.lock),
                     ),
                   ),
-                  SizedBox(height: 24),
+                  const SizedBox(height: 24),
+                  // Bouton de connexion
                   ElevatedButton(
-                    onPressed: () {
-                      // Gérer l'événement de connexion
-                    },
-                    style: ElevatedButton.styleFrom(
-                      minimumSize: Size(double.infinity, 50),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(8),
-                      ),
-                    ),
-                    child: Text(
-                      'Connexion',
-                      style: TextStyle(fontSize: 18),
-                    ),
-                  ),
-                  SizedBox(height: 16),
+  onPressed: () async {
+    String email = emailID.text;
+    String pwd = password.text;
+
+    try {
+      // Appel de la méthode signIn du service AuthService
+      User? user = await authService.signIn(email, pwd);
+
+      if (user != null) {
+        // Connexion réussie, redirection vers la page d'accueil
+        Navigator.pushReplacementNamed(context, RouteGenerator.pageAccueil);
+      } else {
+        // Connexion échouée, afficher un message d'erreur
+        _showError('Erreur de connexion. Vérifiez vos identifiants.');
+      }
+    } catch (e) {
+      _showError("Erreur lors de la connexion: ${e.toString()}");
+    }
+  },
+  style: ElevatedButton.styleFrom(
+    minimumSize: const Size(double.infinity, 50),
+    shape: RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(8),
+    ),
+  ),
+  child: const Text(
+    'Se connecter',
+    style: TextStyle(fontSize: 18),
+  ),
+),
+
+const SizedBox(height: 16),
                   Center(
                     child: TextButton(
                       onPressed: () {
                         // Gérer l'oubli du mot de passe
                       },
-                      child: Text(
+                      child: const Text(
                         'Mot de passe oublié ?',
                         style: TextStyle(color: Colors.blueAccent),
                       ),
                     ),
                   ),
-                  SizedBox(height: 16),
+                  const SizedBox(height: 16),
+                  // Bouton de connexion avec Google
+                  ElevatedButton.icon(
+                    onPressed: () async {
+                      // Gérer la connexion Google
+                    },
+                    icon: const FaIcon(
+                      FontAwesomeIcons.google,
+                      color: Colors.white,
+                    ),
+                    label: const Text(
+                      'Se connecter avec Google',
+                      style: TextStyle(color: Colors.white),
+                    ),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.red,
+                      minimumSize: const Size(double.infinity, 50),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 16),
                   Center(
                     child: TextButton(
                       onPressed: () {
-                        // Navigue vers la page de création de compte
-                        Navigator.pushNamed(context, '/signup');
+                        Navigator.pushNamed(context, RouteGenerator.signup);
                       },
-                      child: Text(
+                      child: const Text(
                         'Vous n\'avez pas de compte ? Créez-en un',
                         style: TextStyle(color: Colors.blueAccent),
                       ),
