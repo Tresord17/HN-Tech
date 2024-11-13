@@ -12,8 +12,7 @@ class PageAccueil extends StatelessWidget {
     return MaPage(
       child: Column(
         children: [
-          Text(
-              "Bienvenu(e) sur notre plateforme de eComerce HN TECH spécialisé dans la vente des appareils et equipements informatiques"),
+          Text("Notre catalogue chez HN Tech"),
           SizedBox(
             height: 20,
           ),

@@ -19,72 +19,93 @@ class Appbar extends StatelessWidget implements PreferredSizeWidget {
       child: Column(
         children: [
           Container(
-            height: 96,
+            height: 92,
             color: Couleur.bleu,
             child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                largeurEcran > 700
-                    ? SizedBox(
+                //Botton Menu
+                IconButton(
+                  onPressed: () {
+                    Scaffold.of(context).openDrawer();
+                  },
+                  icon: Icon(
+                    Icons.menu,
+                    size: 24 + largeurEcran * 0.0125,
+                  ),
+                  highlightColor: Couleur.bleuClair,
+                ),
+                largeurEcran <= 700 || largeurEcran > 800
+                    ? Container(
+                        margin: EdgeInsets.only(left: 0),
                         height: 40,
                         width: 40,
                         child: Image.asset(
                           "assets/images/HN_Tech.png",
                         ),
                       )
-                    : IconButton(onPressed: () {}, icon: Icon(Icons.menu)),
-                bouttonEntete("Accueil", Icon(Icons.home), context,
+                    : SizedBox(),
+                //Boutton Catalogue
+                bouttonEntete("Catalogue", Icon(Icons.shop_2), context,
                     RouteGenerator.pageAccueil),
-                bouttonEntete("Nos Produits", Icon(Icons.shop_2), context,
-                    RouteGenerator.articles),
-                bouttonEntete("S'identifier", Icon(Icons.person), context,
-                    RouteGenerator.login),
-                Searchbar(),
-                ThemeIcon(),
-                IconButton(
-                  onPressed: () {
-                    Navigator.pushNamed(context, RouteGenerator.panier);
-                  },
-                  icon: const Icon(
-                    size: 40,
-                    Icons.shopping_cart,
-                  ),
+                largeurEcran > 700 ? Searchbar() : SizedBox(),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    ThemeIcon(),
+                    // Boutton d'identification  d'utilisateur
+                    bouttonEntete("S'identifier", Icon(Icons.person), context,
+                        RouteGenerator.login),
+                    IconButton(
+                      onPressed: () {
+                        Navigator.pushNamed(context, RouteGenerator.panier);
+                      },
+                      icon: Icon(
+                        color: Couleur.jaune,
+                        size: 28 + largeurEcran * 0.01,
+                        Icons.shopping_cart,
+                      ),
+                    ),
+                  ],
                 ),
               ],
             ),
           ),
-          Container(
-            height: 32,
-            color: Couleur.bleuFonce,
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceAround,
-              children: [
-                Text(
-                  "Categories",
-                  style: Texte.entete,
-                ),
-                SizedBox(
-                  width: largeurEcran * 0.75,
-                  child: ListView.separated(
-                    scrollDirection: Axis.horizontal,
-                    itemBuilder: (context, int index) => TextButton(
-                        onPressed: () {},
-                        style: ButtonStyle(
-                            overlayColor:
-                                WidgetStatePropertyAll(Couleur.bleuClair)),
-                        child: Text(
-                          categories[index].nom,
-                          style: Texte.entete.copyWith(fontSize: 14),
-                        )),
-                    separatorBuilder: (context, index) => SizedBox(
-                      width: 40,
-                    ),
-                    itemCount: categories.length,
+          largeurEcran > 700
+              ? Container(
+                  height: 36,
+                  color: Couleur.bleuFonce,
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceAround,
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      Text(
+                        "Categories",
+                        style: Texte.entete,
+                      ),
+                      SizedBox(
+                        width: largeurEcran * 0.75,
+                        child: ListView.separated(
+                          scrollDirection: Axis.horizontal,
+                          itemBuilder: (context, int index) => TextButton(
+                              onPressed: () {},
+                              style: ButtonStyle(
+                                  overlayColor: WidgetStatePropertyAll(
+                                      Couleur.bleuClair)),
+                              child: Text(
+                                categories[index].nom,
+                                style: Texte.entete.copyWith(fontSize: 14),
+                              )),
+                          separatorBuilder: (context, index) => SizedBox(
+                            width: 40,
+                          ),
+                          itemCount: categories.length,
+                        ),
+                      )
+                    ],
                   ),
                 )
-              ],
-            ),
-          ),
+              : SizedBox(height: 32, child: Searchbar()),
         ],
       ),
     );
@@ -101,12 +122,13 @@ class Appbar extends StatelessWidget implements PreferredSizeWidget {
       label: largeurEcran > 700
           ? Text(
               nom,
-              style: Texte.entete,
+              style: Texte.entete.copyWith(fontSize: 12 + largeurEcran * 0.004),
             )
-          : Padding(padding: EdgeInsets.all(1)),
+          : SizedBox(),
       icon: icone,
-      style:
-          ButtonStyle(overlayColor: WidgetStatePropertyAll(Couleur.bleuClair)),
+      style: ButtonStyle(
+          overlayColor: WidgetStatePropertyAll(Couleur.bleuClair),
+          iconSize: WidgetStatePropertyAll(20 + largeurEcran * 0.01)),
     );
   }
 }
@@ -121,13 +143,16 @@ class ThemeIcon extends StatelessWidget {
 
     return TextButton.icon(
       style: ButtonStyle(
-        overlayColor: WidgetStateProperty.all(Colors.transparent),
-      ),
-      label: Text(
-        "Theme",
-        style: Texte.entete,
-      ),
-      iconAlignment: IconAlignment.end,
+          overlayColor: WidgetStateProperty.all(Colors.transparent),
+          iconSize: WidgetStatePropertyAll(20 + largeurEcran * 0.01)),
+      label: largeurEcran > 870
+          ? Text(
+              "Theme",
+              style: Texte.entete.copyWith(fontSize: 12 + largeurEcran * 0.004),
+            )
+          : SizedBox(),
+      iconAlignment:
+          largeurEcran > 700 ? IconAlignment.end : IconAlignment.start,
       onPressed: () {
         Provider.of<ThemeProvider>(context, listen: false).changeTheme();
       },

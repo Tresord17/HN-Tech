@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:hn_tech/contenu/mes_categories.dart';
 import 'package:hn_tech/widgets/style.dart';
 
-class Categories extends StatelessWidget {
-  const Categories({super.key});
+class PageCategories extends StatelessWidget {
+  const PageCategories({super.key});
 
   @override
   Widget build(BuildContext context) {

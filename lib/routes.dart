@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:hn_tech/pages/article.dart';
 import 'package:hn_tech/pages/page_accueil.dart';
+import 'package:hn_tech/pages/page_categories.dart';
 import 'package:hn_tech/pages/search_page.dart';
 import 'package:hn_tech/pages/shopping_cart.dart';
 import 'package:hn_tech/pages/page_connexion.dart';
@@ -11,6 +12,7 @@ class RouteGenerator {
   static const String recherche = "/recherche";
   static const String articles = "/articles";
   static const String article = "/article";
+  static const String categories = "/categories";
   static const String panier = "/panier";
   static const String login = "/login";
   static const String signup = "/signup";
@@ -22,10 +24,9 @@ class RouteGenerator {
       case recherche:
         return MaterialPageRoute(builder: (_) => PageRecherche());
       case article:
-        return MaterialPageRoute(
-            builder: (_) => Article(
-                  indice: 1,
-                ));
+        return MaterialPageRoute(builder: (_) => Article(indice: 1));
+      case categories:
+        return MaterialPageRoute(builder: (_) => PageCategories());
       case panier:
         return MaterialPageRoute(builder: (_) => ShoppingCartPage());
       case login:

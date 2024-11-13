@@ -13,6 +13,7 @@ class Reduction extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // final prixFormate = NumberFormat("#,##0.00", "fr_FR");
     return Row(
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [

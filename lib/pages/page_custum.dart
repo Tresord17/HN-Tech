@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:hn_tech/widgets/app_bar.dart';
+import 'package:hn_tech/widgets/style.dart';
 
 class MaPage extends StatelessWidget {
   MaPage({super.key, required this.child});
@@ -25,8 +26,8 @@ class MaPage extends StatelessWidget {
               margin: //Marges de la page
                   EdgeInsets.only(
                       top: 0.015 * hauteurEcran,
-                      left: 0.02 * largeurEcran,
-                      right: 0.02 * largeurEcran,
+                      left: 0.025 * largeurEcran,
+                      right: 0.025 * largeurEcran,
                       bottom: 0.015 * hauteurEcran),
               child: child)),
       floatingActionButton: IconButton(
@@ -34,6 +35,13 @@ class MaPage extends StatelessWidget {
         icon: const Icon(
           Icons.arrow_upward,
           size: 32,
+        ),
+      ),
+      drawer: Drawer(
+        elevation: 5,
+        shadowColor: Couleur.bleu,
+        child: ListView(
+          children: [],
         ),
       ),
     );

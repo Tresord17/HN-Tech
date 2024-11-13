@@ -16,7 +16,7 @@ class _SearchbarState extends State<Searchbar> {
     String saisi = "";
     return SizedBox(
       height: 40,
-      width: 50 + largeurEcran * 0.25,
+      width: largeurEcran > 700 ? largeurEcran * 0.4 : double.infinity,
       child: TextField(
         onChanged: (text) {
           saisi = text;
@@ -28,6 +28,7 @@ class _SearchbarState extends State<Searchbar> {
                 builder: (context) => PageRecherche(query: saisi)),
           );
         },
+        textAlignVertical: TextAlignVertical(y: 1),
         decoration: InputDecoration(
             hintText: "Tapez une recherche ici",
             fillColor: Colors.white,

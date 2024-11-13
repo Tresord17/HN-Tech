@@ -3,33 +3,35 @@ import 'package:hn_tech/widgets/style.dart';
 
 class Themes {
   static var themeClair = ThemeData(
-      useMaterial3: true,
-      fontFamily: "Roboto",
-      brightness: Brightness.light,
-      primaryColor: Couleur.bleu,
-      iconTheme: IconThemeData(size: 32),
-      iconButtonTheme: const IconButtonThemeData(
-          style: ButtonStyle(
-              iconColor: WidgetStatePropertyAll(Colors.white),
-              iconSize: WidgetStatePropertyAll(28),
-              backgroundColor: WidgetStatePropertyAll(Couleur.bleu))),
-      textButtonTheme: const TextButtonThemeData(
-          style: ButtonStyle(
-              overlayColor: WidgetStatePropertyAll(Couleur.bleu20),
-              iconColor: WidgetStatePropertyAll(Colors.white))));
+    useMaterial3: true,
+    fontFamily: "Roboto",
+    brightness: Brightness.light,
+    primaryColor: Couleur.bleu,
+    iconTheme: IconThemeData(size: 32),
+    iconButtonTheme: const IconButtonThemeData(
+        style: ButtonStyle(
+            iconColor: WidgetStatePropertyAll(Colors.white),
+            iconSize: WidgetStatePropertyAll(28),
+            backgroundColor: WidgetStatePropertyAll(Couleur.bleu))),
+    textButtonTheme: const TextButtonThemeData(
+        style: ButtonStyle(
+            overlayColor: WidgetStatePropertyAll(Couleur.bleu20),
+            iconColor: WidgetStatePropertyAll(Colors.white))),
+  );
   static final themeSombre = ThemeData(
-      useMaterial3: true,
-      fontFamily: "Roboto",
-      brightness: Brightness.dark,
-      primaryColor: Couleur.bleu,
-      iconTheme: IconThemeData(size: 32),
-      iconButtonTheme: const IconButtonThemeData(
-          style: ButtonStyle(
-              iconColor: WidgetStatePropertyAll(Colors.white),
-              iconSize: WidgetStatePropertyAll(28),
-              backgroundColor: WidgetStatePropertyAll(Couleur.bleu))),
-      textButtonTheme: const TextButtonThemeData(
-          style: ButtonStyle(
-              overlayColor: WidgetStatePropertyAll(Couleur.gris),
-              iconColor: WidgetStatePropertyAll(Colors.white))));
+    useMaterial3: true,
+    fontFamily: "Roboto",
+    brightness: Brightness.dark,
+    primaryColor: Couleur.bleu,
+    iconTheme: IconThemeData(size: 32),
+    iconButtonTheme: const IconButtonThemeData(
+        style: ButtonStyle(
+            iconColor: WidgetStatePropertyAll(Colors.white),
+            iconSize: WidgetStatePropertyAll(28),
+            backgroundColor: WidgetStatePropertyAll(Couleur.bleu))),
+    textButtonTheme: const TextButtonThemeData(
+        style: ButtonStyle(
+            overlayColor: WidgetStatePropertyAll(Couleur.bleuFonce),
+            iconColor: WidgetStatePropertyAll(Colors.white))),
+  );
 }

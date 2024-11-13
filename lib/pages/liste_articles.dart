@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:hn_tech/contenu/categories_produits.dart';
+import 'package:hn_tech/routes.dart';
 import 'package:hn_tech/widgets/reduction.dart';
 import 'package:hn_tech/widgets/style.dart';
 
@@ -27,8 +28,8 @@ class _ListeArticleState extends State<ListeArticle> {
     return SizedBox(
       height: 1200,
       child: GridView.builder(
-        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount: largeurEcran > 700 ? 5 : 2,
+        gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
+            maxCrossAxisExtent: 320,
             childAspectRatio: 0.68,
             crossAxisSpacing: 8,
             mainAxisSpacing: 32),
@@ -36,7 +37,9 @@ class _ListeArticleState extends State<ListeArticle> {
         itemBuilder: (context, index) => Card(
           elevation: 8,
           child: InkWell(
-            onTap: () {},
+            onTap: () {
+              Navigator.pushNamed(context, RouteGenerator.article);
+            },
             child: AnimatedContainer(
               duration: Duration(milliseconds: 500),
               curve: Curves.easeInOutCubic,
@@ -47,8 +50,8 @@ class _ListeArticleState extends State<ListeArticle> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     SizedBox(
-                      height: 256,
-                      width: 256,
+                      height: 120 + largeurEcran * 0.1,
+                      width: 120 + largeurEcran * 0.1,
                       child: Image.asset(
                         //Image de l'article
                         liste[index].images[0],
