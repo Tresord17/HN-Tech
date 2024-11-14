@@ -1,30 +1,60 @@
+import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_auth/firebase_auth.dart'; // Import pour Firebase Auth
 import 'package:flutter/material.dart';
+import 'package:hn_tech/backend/auth.dart';
+import 'package:hn_tech/firebase_options.dart';
+import 'package:hn_tech/pages/page_accueil.dart';
 import 'package:hn_tech/provider/theme_provider.dart';
 import 'package:hn_tech/routes.dart';
+import 'package:hn_tech/pages/login_page.dart'; // Assurez-vous d'importer vos pages
 import 'package:provider/provider.dart';
 
-void main() {
-  runApp(MultiProvider(
-    providers: [
-      ChangeNotifierProvider(
-        create: (context) => ThemeProvider(),
-      )
-    ],
-    child: MyApp(),
-  ));
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
+  runApp(
+    ChangeNotifierProvider(
+      create: (context) => ThemeProvider(),
+      child: const MyApp(),
+    ),
+  );
 }
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
-  // This widget is the root of your application.
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      initialRoute: RouteGenerator.pageAccueil,
-      onGenerateRoute: RouteGenerator.generateRoute,
       title: 'HN Tech',
       debugShowCheckedModeBanner: false,
       theme: Provider.of<ThemeProvider>(context).themeData,
+      initialRoute: RouteGenerator.pageAccueil,
+      onGenerateRoute: RouteGenerator.generateRoute,
+      // Ajoutez le StreamBuilder ici
+      home: AuthStateHandler(),
+    );
+  }
+}
+
+class AuthStateHandler extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return StreamBuilder<User?>(
+      stream: FirebaseAuth.instance.authStateChanges(),
+      builder: (context, snapshot) {
+        if (snapshot.connectionState == ConnectionState.waiting) {
+          return const Center(
+              child:
+                  CircularProgressIndicator()); // Affiche un indicateur de chargement
+        } else if (snapshot.hasData) {
+          return const PageAccueil(); // Affiche la page d'accueil si l'utilisateur est connecté
+        } else {
+          return const LoginPage(); // Affiche la page de connexion si l'utilisateur n'est pas connecté
+        }
+      },
     );
   }
 }
