@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:hn_tech/contenu/categories_produits.dart';
 import 'package:hn_tech/contenu/mes_articles.dart';
-import 'package:hn_tech/pages/liste_articles.dart';
+import 'package:hn_tech/widgets/liste_articles.dart';
 import 'package:hn_tech/pages/page_custum.dart';
 import 'package:hn_tech/widgets/style.dart';
 

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:hn_tech/routes.dart'; // Assurez-vous que RouteGenerator est importé
+import 'package:hn_tech/routes.dart';
+import 'package:hn_tech/widgets/style.dart'; // Assurez-vous que RouteGenerator est importé
 
 class ProfilePage extends StatefulWidget {
   const ProfilePage({super.key});
@@ -25,8 +26,11 @@ class _ProfilePageState extends State<ProfilePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text("Mes informations"),
-        backgroundColor: Colors.blueAccent,
+        title: const Text(
+          "Mes informations",
+          style: Texte.entete,
+        ),
+        backgroundColor: Couleur.bleu,
         actions: [
           IconButton(
             icon: const Icon(Icons.exit_to_app),
@@ -39,7 +43,9 @@ class _ProfilePageState extends State<ProfilePage> {
         ],
       ),
       body: _user == null
-          ? const Center(child: CircularProgressIndicator()) // Afficher un indicateur de chargement si l'utilisateur est null
+          ? const Center(
+              child:
+                  CircularProgressIndicator()) // Afficher un indicateur de chargement si l'utilisateur est null
           : Padding(
               padding: const EdgeInsets.all(16.0),
               child: Column(
@@ -63,7 +69,6 @@ class _ProfilePageState extends State<ProfilePage> {
                     style: const TextStyle(fontSize: 18),
                   ),
                   const SizedBox(height: 24),
-                 
                 ],
               ),
             ),

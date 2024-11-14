@@ -1,60 +1,64 @@
 import 'package:flutter/material.dart';
-import 'package:hn_tech/pages/page_custum.dart';
 import 'package:hn_tech/routes.dart';
-import 'package:hn_tech/widgets/shopping_cart_header_widget.dart';
 import 'package:hn_tech/widgets/style.dart';
 
-class Body extends StatelessWidget {
-  const Body({super.key});
+class ShoppingCartHeader extends StatelessWidget {
+  const ShoppingCartHeader({
+    super.key,
+  });
 
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-      bottom: false,
-      child: Column(
-        children: [
-          const ShoppingCartHeader(),
-          Expanded(
-            child: ShoppingCartEmpty(),
-          ),
-        ],
+    return Container(
+      decoration: const BoxDecoration(
+          border: Border(bottom: BorderSide(width: .5, color: Couleur.bleu20))),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+        child: Row(
+          children: [Text("Panier", style: Texte.titre)],
+        ),
       ),
     );
   }
 }
 
+//Panier non vide
+class ShoppingCardBody extends StatelessWidget {
+  const ShoppingCardBody({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Column();
+  }
+}
+
+//Panier vide
 class ShoppingCartEmpty extends StatelessWidget {
   const ShoppingCartEmpty({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return MaPage(
-      child: Center(
-        child: SingleChildScrollView(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              buildImage(),
-              const SizedBox(height: 20),
-              const Text(
-                "Votre panier est vide",
-                style: TextStyle(fontSize: 30, fontWeight: FontWeight.bold),
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: 20),
-              CustomButton(
-                text: "Go Shopping",
-                onPressed: () {
-                  // Logique de navigation vers la page de produits
-                  Navigator.pushNamed(context, RouteGenerator.pageAccueil);
-                },
-              ),
-              const SizedBox(height: 30),
-            ],
-          ),
+    return Column(
+      mainAxisAlignment: MainAxisAlignment.center,
+      crossAxisAlignment: CrossAxisAlignment.center,
+      children: [
+        buildImage(),
+        const SizedBox(height: 20),
+        const Text(
+          "Votre panier est vide",
+          style: TextStyle(fontSize: 30, fontWeight: FontWeight.bold),
+          textAlign: TextAlign.center,
         ),
-      ),
+        const SizedBox(height: 20),
+        CustomButton(
+          text: "Voir le catalogue",
+          onPressed: () {
+            // Logique de navigation vers la page de produits
+            Navigator.pushNamed(context, RouteGenerator.pageAccueil);
+          },
+        ),
+        const SizedBox(height: 30),
+      ],
     );
   }
 
@@ -67,7 +71,6 @@ class ShoppingCartEmpty extends StatelessWidget {
     );
   }
 }
-
 
 class CustomButton extends StatelessWidget {
   final String text;

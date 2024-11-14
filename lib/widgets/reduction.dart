@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:hn_tech/contenu/categories_produits.dart';
 import 'package:hn_tech/widgets/style.dart';
+import 'package:intl/intl.dart';
 
 class Reduction extends StatelessWidget {
   const Reduction({
@@ -13,11 +14,11 @@ class Reduction extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // final prixFormate = NumberFormat("#,##0.00", "fr_FR");
+    final formatPrix = NumberFormat("#,##0", "fr_FR");
     return Row(
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
-        Text("${liste[indice].prixBase} FCFA",
+        Text("${formatPrix.format(liste[indice].prixBase)} FCFA",
             style: TextStyle(
                 fontSize: 20,
                 color: Couleur.gris,

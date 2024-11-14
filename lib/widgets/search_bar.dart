@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:hn_tech/pages/search_page.dart';
+import 'package:hn_tech/pages/page_recherche.dart';
 import 'package:hn_tech/widgets/style.dart';
 
 class Searchbar extends StatefulWidget {

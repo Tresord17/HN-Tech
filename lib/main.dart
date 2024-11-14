@@ -1,12 +1,11 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_auth/firebase_auth.dart'; // Import pour Firebase Auth
 import 'package:flutter/material.dart';
-import 'package:hn_tech/backend/auth.dart';
 import 'package:hn_tech/firebase_options.dart';
 import 'package:hn_tech/pages/page_accueil.dart';
+import 'package:hn_tech/pages/page_connexion.dart';
 import 'package:hn_tech/provider/theme_provider.dart';
-import 'package:hn_tech/routes.dart';
-import 'package:hn_tech/pages/login_page.dart'; // Assurez-vous d'importer vos pages
+import 'package:hn_tech/routes.dart'; // Assurez-vous d'importer vos pages
 import 'package:provider/provider.dart';
 
 Future<void> main() async {
@@ -15,8 +14,12 @@ Future<void> main() async {
     options: DefaultFirebaseOptions.currentPlatform,
   );
   runApp(
-    ChangeNotifierProvider(
-      create: (context) => ThemeProvider(),
+    MultiProvider(
+      providers: [
+        ChangeNotifierProvider(
+          create: (context) => ThemeProvider(),
+        ),
+      ],
       child: const MyApp(),
     ),
   );
@@ -40,6 +43,8 @@ class MyApp extends StatelessWidget {
 }
 
 class AuthStateHandler extends StatelessWidget {
+  const AuthStateHandler({super.key});
+
   @override
   Widget build(BuildContext context) {
     return StreamBuilder<User?>(

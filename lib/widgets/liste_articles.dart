@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:hn_tech/contenu/categories_produits.dart';
+import 'package:hn_tech/pages/article.dart';
 import 'package:hn_tech/routes.dart';
 import 'package:hn_tech/widgets/reduction.dart';
 import 'package:hn_tech/widgets/style.dart';
+import 'package:intl/intl.dart';
 
 class ListeArticle extends StatefulWidget {
   const ListeArticle({
@@ -24,6 +26,8 @@ class _ListeArticleState extends State<ListeArticle> {
   late int nbreElements = widget.nbreElements;
   @override
   Widget build(BuildContext context) {
+    final formatPrix =
+        NumberFormat("#,##0", "fr_FR"); //Permet de formater le prix
     double largeurEcran = MediaQuery.of(context).size.width;
     return SizedBox(
       height: 1200,
@@ -38,7 +42,11 @@ class _ListeArticleState extends State<ListeArticle> {
           elevation: 8,
           child: InkWell(
             onTap: () {
-              Navigator.pushNamed(context, RouteGenerator.article);
+              //Accede au produit correspondant
+              Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                      builder: (context) => Article(indice: index)));
             },
             child: AnimatedContainer(
               duration: Duration(milliseconds: 500),
@@ -63,7 +71,7 @@ class _ListeArticleState extends State<ListeArticle> {
                       style: Texte.sousTitre,
                     ),
                     Text(
-                      "${liste[index].prix} FCFA",
+                      "${formatPrix.format(liste[index].prix)} FCFA",
                       style: Texte.prix,
                     ),
                     //Affichage de la reduction

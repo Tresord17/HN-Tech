@@ -1,10 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:hn_tech/routes.dart';
-<<<<<<<< HEAD:lib/pages/page_inscription.dart
 import 'package:hn_tech/widgets/style.dart';
-========
 import 'package:hn_tech/backend/auth.dart'; // Assurez-vous d'importer votre AuthService
->>>>>>>> dcdb1ae71152b86e02500f8a57d887f26b8dae73:lib/pages/signup.dart
 
 class SignUpPage extends StatefulWidget {
   const SignUpPage({super.key});
@@ -17,7 +14,8 @@ class _SignUpPageState extends State<SignUpPage> {
   final TextEditingController _fullNameController = TextEditingController();
   final TextEditingController _emailController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
-  final TextEditingController _confirmPasswordController = TextEditingController();
+  final TextEditingController _confirmPasswordController =
+      TextEditingController();
 
   final AuthService authService = AuthService(); // Instance de AuthService
 
@@ -35,7 +33,8 @@ class _SignUpPageState extends State<SignUpPage> {
 
     try {
       await authService.signUp(email, password);
-      Navigator.pushNamed(context, RouteGenerator.login); // Redirection après inscription
+      Navigator.pushNamed(
+          context, RouteGenerator.login); // Redirection après inscription
     } catch (e) {
       _showError("Erreur : ${e.toString()}");
     }
@@ -82,28 +81,18 @@ class _SignUpPageState extends State<SignUpPage> {
               width: isWideScreen ? 500 : double.infinity,
               padding: const EdgeInsets.all(32.0),
               decoration: BoxDecoration(
-<<<<<<<< HEAD:lib/pages/page_inscription.dart
-                  border: Border.all(width: 2, color: Couleur.bleu),
-                  borderRadius: BorderRadius.circular(16)
-                  // boxShadow: [
-                  //   BoxShadow(
-                  //     color: Colors.grey.withOpacity(0.3),
-                  //     spreadRadius: 5,
-                  //     blurRadius: 15,
-                  //     offset: Offset(0, 5),
-                  //   ),
-                  // ],
-========
-                color: Colors.white,
+                border: Border.all(width: 2, color: Couleur.bleu),
                 borderRadius: BorderRadius.circular(16),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.grey.withOpacity(0.3),
-                    spreadRadius: 5,
-                    blurRadius: 15,
-                    offset: const Offset(0, 5),
->>>>>>>> dcdb1ae71152b86e02500f8a57d887f26b8dae73:lib/pages/signup.dart
-                  ),
+                // boxShadow: [
+                //   BoxShadow(
+                //     color: Colors.grey.withOpacity(0.3),
+                //     spreadRadius: 5,
+                //     blurRadius: 15,
+                //     offset: Offset(0, 5),
+                //   ),
+                // ],
+                color: Colors.white,
+              ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [

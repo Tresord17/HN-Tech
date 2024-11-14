@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:hn_tech/backend/auth.dart';
 import 'package:hn_tech/routes.dart';
+import 'package:hn_tech/widgets/style.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -55,16 +56,17 @@ class _LoginPageState extends State<LoginPage> {
               width: isWideScreen ? 500 : double.infinity,
               padding: const EdgeInsets.all(32.0),
               decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(16),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.grey.withOpacity(0.5),
-                    spreadRadius: 5,
-                    blurRadius: 10,
-                    offset: const Offset(0, 3),
+                  borderRadius: BorderRadius.circular(16),
+                  border: Border.all(width: 5, color: Couleur.bleu)
+                  // boxShadow: [
+                  //   BoxShadow(
+                  //     color: Colors.grey.withOpacity(0.5),
+                  //     spreadRadius: 5,
+                  //     blurRadius: 10,
+                  //     offset: const Offset(0, 3),
+                  //   ),
+                  // ],
                   ),
-                ],
-              ),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -74,7 +76,7 @@ class _LoginPageState extends State<LoginPage> {
                     style: TextStyle(
                       fontSize: 32,
                       fontWeight: FontWeight.bold,
-                      color: Colors.blueAccent,
+                      color: Couleur.bleu,
                     ),
                   ),
                   const SizedBox(height: 8),
@@ -155,7 +157,7 @@ class _LoginPageState extends State<LoginPage> {
                       },
                       child: const Text(
                         'Mot de passe oublié ?',
-                        style: TextStyle(color: Colors.blueAccent),
+                        style: TextStyle(color: Couleur.rouge),
                       ),
                     ),
                   ),
@@ -174,7 +176,7 @@ class _LoginPageState extends State<LoginPage> {
                       style: TextStyle(color: Colors.white),
                     ),
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.red,
+                      backgroundColor: Couleur.rouge,
                       minimumSize: const Size(double.infinity, 50),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(8),

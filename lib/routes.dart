@@ -1,18 +1,17 @@
 import 'package:flutter/material.dart';
-import 'package:hn_tech/pages/article.dart';
 import 'package:hn_tech/pages/page_accueil.dart';
-import 'package:hn_tech/pages/profile_page.dart';
-import 'package:hn_tech/pages/search_page.dart';
-import 'package:hn_tech/pages/shopping_cart.dart';
-import 'package:hn_tech/pages/login_page.dart';
-import 'package:hn_tech/pages/signup.dart';
+import 'package:hn_tech/pages/page_categories.dart';
+import 'package:hn_tech/pages/page_connexion.dart';
+import 'package:hn_tech/pages/page_inscription.dart';
+import 'package:hn_tech/pages/page_profile.dart';
+import 'package:hn_tech/pages/page_recherche.dart';
+import 'package:hn_tech/pages/page_panier.dart';
 
 class RouteGenerator {
   static const String pageAccueil = "/";
   static const String recherche = "/recherche";
-  static const String articles = "/articles";
   static const String article = "/article";
-  static const String categories = "/categories";
+  static const String categorie = "/categorie";
   static const String panier = "/panier";
   static const String login = "/login";
   static const String signup = "/signup";
@@ -24,10 +23,10 @@ class RouteGenerator {
         return MaterialPageRoute(builder: (_) => PageAccueil());
       case recherche:
         return MaterialPageRoute(builder: (_) => PageRecherche());
-      case article:
-        return MaterialPageRoute(builder: (_) => Article(indice: 1));
-      case categories:
-        return MaterialPageRoute(builder: (_) => PageCategories());
+      // case article:
+      //   return MaterialPageRoute(builder: (_) => Article(indice: 1));
+      case categorie:
+        return MaterialPageRoute(builder: (_) => Categorie());
       case panier:
         return MaterialPageRoute(builder: (_) => ShoppingCartPage());
       case login:

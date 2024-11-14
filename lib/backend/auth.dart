@@ -1,7 +1,7 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
-import 'package:hn_tech/pages/login_page.dart';
-import 'package:hn_tech/pages/page_accueil.dart'; // Importez votre page d'accueil
+import 'package:hn_tech/pages/page_accueil.dart';
+import 'package:hn_tech/pages/page_connexion.dart'; // Importez votre page d'accueil
 
 class AuthService {
   // Cette méthode retourne un StreamBuilder pour gérer l'état de l'utilisateur
@@ -47,7 +47,8 @@ class AuthService {
   // Méthode pour se connecter avec email et mot de passe
   Future<User?> signIn(String emailID, String password) async {
     try {
-      UserCredential userCredential = await FirebaseAuth.instance.signInWithEmailAndPassword(
+      UserCredential userCredential =
+          await FirebaseAuth.instance.signInWithEmailAndPassword(
         email: emailID,
         password: password,
       );

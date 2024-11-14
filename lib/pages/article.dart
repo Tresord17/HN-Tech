@@ -4,6 +4,7 @@ import 'package:hn_tech/pages/page_custum.dart';
 import 'package:hn_tech/widgets/reduction.dart';
 import 'package:hn_tech/widgets/style.dart';
 import 'package:hn_tech/widgets/voir_aussi.dart';
+import 'package:intl/intl.dart';
 
 class Article extends StatelessWidget {
   final int indice;
@@ -100,11 +101,11 @@ class ImagesArticle extends StatelessWidget {
 }
 
 class DetailsArticle extends StatelessWidget {
-  const DetailsArticle({
+  DetailsArticle({
     super.key,
     required this.indice,
   });
-
+  final formatPrix = NumberFormat("#,##0", "fr_FR");
   final int indice;
 
   @override
@@ -137,7 +138,8 @@ class DetailsArticle extends StatelessWidget {
           height: 16,
         ),
         Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text("${produits[indice].prix} FCFA", // Nom de l'article
+          Text(
+              "${formatPrix.format(produits[indice].prix)} FCFA", // Nom de l'article
               style: Texte.prix.copyWith(
                   fontSize: 18 + largeurEcran * 0.01,
                   fontFamily: "RobotoBlack")),
