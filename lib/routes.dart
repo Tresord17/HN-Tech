@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:hn_tech/pages/page_accueil.dart';
-import 'package:hn_tech/pages/page_categories.dart';
+import 'package:hn_tech/pages/page_categorie.dart';
 import 'package:hn_tech/pages/page_connexion.dart';
 import 'package:hn_tech/pages/page_inscription.dart';
 import 'package:hn_tech/pages/page_profile.dart';
@@ -25,8 +25,8 @@ class RouteGenerator {
         return MaterialPageRoute(builder: (_) => PageRecherche());
       // case article:
       //   return MaterialPageRoute(builder: (_) => Article(indice: 1));
-      case categorie:
-        return MaterialPageRoute(builder: (_) => Categorie());
+      // case categorie:
+      //   return MaterialPageRoute(builder: (_) => PageCategorie(indice: 1));
       case panier:
         return MaterialPageRoute(builder: (_) => ShoppingCartPage());
       case login:

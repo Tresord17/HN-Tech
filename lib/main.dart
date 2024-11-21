@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:hn_tech/firebase_options.dart';
 import 'package:hn_tech/pages/page_accueil.dart';
 import 'package:hn_tech/pages/page_connexion.dart';
+import 'package:hn_tech/provider/card_provider.dart';
 import 'package:hn_tech/provider/theme_provider.dart';
 import 'package:hn_tech/routes.dart'; // Assurez-vous d'importer vos pages
 import 'package:provider/provider.dart';
@@ -19,6 +20,9 @@ Future<void> main() async {
         ChangeNotifierProvider(
           create: (context) => ThemeProvider(),
         ),
+        ChangeNotifierProvider(
+          create: (context) => CartProvider(),
+        )
       ],
       child: const MyApp(),
     ),

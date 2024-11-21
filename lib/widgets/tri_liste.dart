@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:hn_tech/contenu/categories_produits.dart';
+import 'package:hn_tech/contenu/classes_elements.dart';
+import 'package:hn_tech/widgets/liste_articles.dart';
 
 class TriElements extends StatefulWidget {
   const TriElements({super.key, required this.liste});
@@ -19,14 +20,13 @@ class _TriElementsState extends State<TriElements> {
     void ranger() {
       switch (tri) {
         case 0:
-          liste.sort((a, b) => b.nom.compareTo(a.nom));
+          liste.sort((a, b) => a.nom.compareTo(b.nom));
           break;
         case 1:
           liste.sort((a, b) => a.prix.compareTo(b.prix));
           break;
         case 2:
-          liste.sort((a, b) => a.prix.compareTo(b.prix));
-          liste.reversed;
+          liste.sort((a, b) => b.prix.compareTo(a.prix));
           break;
       }
       setState(() {});
@@ -56,7 +56,7 @@ class _TriElementsState extends State<TriElements> {
                       }),
                 ],
               ),
-              SizedBox(width: largeurEcran * 0.02),
+              SizedBox(width: largeurEcran * 0.01),
               Row(
                 children: [
                   Text("Prix Asc:",
@@ -72,7 +72,7 @@ class _TriElementsState extends State<TriElements> {
                       }),
                 ],
               ),
-              SizedBox(width: largeurEcran * 0.02),
+              SizedBox(width: largeurEcran * 0.01),
               Row(
                 children: [
                   Text("Prix Desc",
@@ -90,8 +90,11 @@ class _TriElementsState extends State<TriElements> {
               ),
             ],
           ),
-        )
-        //AfficheElements(liste: liste, showCategorie: showCategorie),
+        ),
+        SizedBox(
+          height: 24,
+        ),
+        SizedBox(height: 1024, child: ListeArticle(liste: liste))
       ],
     );
   }

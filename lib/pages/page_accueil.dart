@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:hn_tech/contenu/classes_elements.dart';
 import 'package:hn_tech/contenu/mes_articles.dart';
+import 'package:hn_tech/contenu/mes_categories.dart';
 import 'package:hn_tech/widgets/liste_articles.dart';
 import 'package:hn_tech/pages/page_custum.dart';
 import 'package:hn_tech/widgets/style.dart';
@@ -12,27 +14,64 @@ class PageAccueil extends StatelessWidget {
     return MaPage(
       child: Column(
         children: [
-          Text("Notre catalogue chez HN Tech"),
+          Text("Notre catalogue chez HN Tech par categorie"),
           SizedBox(
             height: 20,
           ),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                textAlign: TextAlign.left,
-                "Produits Populaires",
-                style: Texte.titre,
-              ),
-              SizedBox(
-                height: 20,
-              ),
-              ListeArticle(liste: produits, nbreElements: 10)
-            ],
-          )
+          Container(
+            padding: EdgeInsets.only(top: 2),
+            height: 1500,
+            child: ListView.builder(
+              itemCount: categories.length,
+              itemBuilder: (BuildContext context, int indice) {
+                return CategorieArticles(indice: indice);
+              },
+            ),
+          ),
         ],
       ),
-      //Bouton pour remonter en haut de la page
+    );
+  }
+}
+
+class CategorieArticles extends StatelessWidget {
+  const CategorieArticles({super.key, required this.indice});
+  final int indice;
+
+  @override
+  Widget build(BuildContext context) {
+    List<Categories> categoriesAcceuil = categories;
+    List<Produits> produitsCategorie = produits
+        .where((produits) => produits.categorie == categoriesAcceuil[indice].id)
+        .toList();
+    if (produitsCategorie.length > 5) {
+      produitsCategorie.length = 5;
+    }
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Container(
+            alignment: Alignment.center,
+            padding: EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+            decoration: BoxDecoration(
+                gradient: Couleur.bleuDegrade,
+                borderRadius: BorderRadius.circular(5)),
+            child: TextButton(
+              onPressed: () {},
+              child: Text(
+                categoriesAcceuil[indice].nom,
+                textAlign: TextAlign.center,
+                style: Texte.texteBlanc.copyWith(fontSize: 20),
+                overflow: TextOverflow.ellipsis,
+              ),
+            )),
+        Container(
+          margin: EdgeInsets.symmetric(horizontal: 2),
+          height: 512,
+          child: ListeArticle(liste: produitsCategorie),
+        )
+      ],
     );
   }
 }

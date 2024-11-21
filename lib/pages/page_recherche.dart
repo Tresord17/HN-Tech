@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:hn_tech/contenu/categories_produits.dart';
+import 'package:hn_tech/contenu/classes_elements.dart';
 import 'package:hn_tech/contenu/mes_articles.dart';
 import 'package:hn_tech/widgets/liste_articles.dart';
 import 'package:hn_tech/pages/page_custum.dart';
@@ -42,7 +42,7 @@ class _SearchPageState extends State<PageRecherche> {
               )
             : ListeArticle(
                 liste: resultatsRecherche,
-                nbreElements: resultatsRecherche.length)
+              )
       ],
     ));
   }

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:hn_tech/contenu/mes_categories.dart';
+import 'package:hn_tech/pages/page_categorie.dart';
 import 'package:hn_tech/provider/theme_provider.dart';
 import 'package:hn_tech/routes.dart'; // Assurez-vous que RouteGenerator est importé
 import 'package:hn_tech/widgets/search_bar.dart';
@@ -115,7 +116,13 @@ class Appbar extends StatelessWidget implements PreferredSizeWidget {
                         child: ListView.separated(
                           scrollDirection: Axis.horizontal,
                           itemBuilder: (context, int index) => TextButton(
-                              onPressed: () {},
+                              onPressed: () {
+                                Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                        builder: (context) =>
+                                            PageCategorie(indice: index)));
+                              },
                               style: ButtonStyle(
                                   overlayColor: WidgetStatePropertyAll(
                                       Couleur.bleuClair)),

@@ -77,121 +77,116 @@ class _SignUpPageState extends State<SignUpPage> {
         child: SingleChildScrollView(
           child: Padding(
             padding: const EdgeInsets.all(24.0),
-            child: Container(
-              width: isWideScreen ? 500 : double.infinity,
-              padding: const EdgeInsets.all(32.0),
-              decoration: BoxDecoration(
-                border: Border.all(width: 2, color: Couleur.bleu),
-                borderRadius: BorderRadius.circular(16),
-                // boxShadow: [
-                //   BoxShadow(
-                //     color: Colors.grey.withOpacity(0.3),
-                //     spreadRadius: 5,
-                //     blurRadius: 15,
-                //     offset: Offset(0, 5),
-                //   ),
-                // ],
-                color: Colors.white,
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Center(
-                    child: Text(
-                      'Créer un Compte',
+            child: Card(
+              elevation: 12,
+              child: Container(
+                width: isWideScreen ? 500 : double.infinity,
+                padding: const EdgeInsets.all(32.0),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(16),
+                  color: Colors.white,
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Center(
+                      child: Text(
+                        'Créer un Compte',
+                        style: TextStyle(
+                          fontSize: 32,
+                          fontWeight: FontWeight.bold,
+                          color: Couleur.bleuClair,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 16),
+                    Text(
+                      'Rejoignez-nous dès maintenant !',
                       style: TextStyle(
-                        fontSize: 32,
-                        fontWeight: FontWeight.bold,
-                        color: Couleur.bleuClair,
+                        fontSize: 16,
+                        color: const Color.fromRGBO(117, 117, 117, 1),
                       ),
                     ),
-                  ),
-                  const SizedBox(height: 16),
-                  Text(
-                    'Rejoignez-nous dès maintenant !',
-                    style: TextStyle(
-                      fontSize: 16,
-                      color: const Color.fromRGBO(117, 117, 117, 1),
-                    ),
-                  ),
-                  const SizedBox(height: 32),
-                  // Champ "Nom complet"
-                  TextField(
-                    controller: _fullNameController,
-                    decoration: InputDecoration(
-                      labelText: 'Nom complet',
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(8),
-                      ),
-                      prefixIcon: const Icon(Icons.person),
-                    ),
-                  ),
-                  const SizedBox(height: 16),
-                  // Champ "Email"
-                  TextField(
-                    controller: _emailController,
-                    decoration: InputDecoration(
-                      labelText: 'Email',
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(8),
-                      ),
-                      prefixIcon: const Icon(Icons.email),
-                    ),
-                  ),
-                  const SizedBox(height: 16),
-                  // Champ "Mot de passe"
-                  TextField(
-                    controller: _passwordController,
-                    obscureText: true,
-                    decoration: InputDecoration(
-                      labelText: 'Mot de passe',
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(8),
-                      ),
-                      prefixIcon: const Icon(Icons.lock),
-                    ),
-                  ),
-                  const SizedBox(height: 16),
-                  // Champ "Confirmer mot de passe"
-                  TextField(
-                    controller: _confirmPasswordController,
-                    obscureText: true,
-                    decoration: InputDecoration(
-                      labelText: 'Confirmer le mot de passe',
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(8),
-                      ),
-                      prefixIcon: const Icon(Icons.lock_outline),
-                    ),
-                  ),
-                  const SizedBox(height: 32),
-                  // Bouton "Créer un compte"
-                  ElevatedButton(
-                    onPressed: _createAccount,
-                    style: ElevatedButton.styleFrom(
-                      minimumSize: const Size(double.infinity, 50),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(8),
+                    const SizedBox(height: 32),
+                    // Champ "Nom complet"
+                    TextField(
+                      controller: _fullNameController,
+                      decoration: InputDecoration(
+                        labelText: 'Nom complet',
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        prefixIcon: const Icon(Icons.person),
                       ),
                     ),
-                    child: const Text(
-                      'Créer un compte',
-                      style: TextStyle(fontSize: 18),
+                    const SizedBox(height: 16),
+                    // Champ "Email"
+                    TextField(
+                      controller: _emailController,
+                      decoration: InputDecoration(
+                        labelText: 'Email',
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        prefixIcon: const Icon(Icons.email),
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: 16),
-                  Center(
-                    child: TextButton(
-                      onPressed: () {
-                        Navigator.pushNamed(context, RouteGenerator.login);
-                      },
+                    const SizedBox(height: 16),
+                    // Champ "Mot de passe"
+                    TextField(
+                      controller: _passwordController,
+                      obscureText: true,
+                      decoration: InputDecoration(
+                        labelText: 'Mot de passe',
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        prefixIcon: const Icon(Icons.lock),
+                      ),
+                    ),
+                    const SizedBox(height: 16),
+                    // Champ "Confirmer mot de passe"
+                    TextField(
+                      controller: _confirmPasswordController,
+                      obscureText: true,
+                      decoration: InputDecoration(
+                        labelText: 'Confirmer le mot de passe',
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        prefixIcon: const Icon(Icons.lock_outline),
+                      ),
+                    ),
+                    const SizedBox(height: 32),
+                    // Bouton "Créer un compte"
+                    ElevatedButton(
+                      onPressed: _createAccount,
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Couleur.bleu,
+                        minimumSize: const Size(double.infinity, 50),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                      ),
                       child: const Text(
-                        'Vous avez déjà un compte ? Connectez-vous',
-                        style: TextStyle(color: Couleur.bleuClair),
+                        'Créer un compte',
+                        style: TextStyle(fontSize: 18, color: Colors.white),
                       ),
                     ),
-                  ),
-                ],
+                    const SizedBox(height: 16),
+                    Center(
+                      child: TextButton(
+                        onPressed: () {
+                          Navigator.pushNamed(context, RouteGenerator.login);
+                        },
+                        child: const Text(
+                          'Vous avez déjà un compte ? Connectez-vous',
+                          style: TextStyle(color: Couleur.bleuClair),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
           ),

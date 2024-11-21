@@ -1,4 +1,4 @@
-import 'package:hn_tech/contenu/categories_produits.dart';
+import 'package:hn_tech/contenu/classes_elements.dart';
 
 List<Produits> produits = [
   Produits(
@@ -12,38 +12,38 @@ List<Produits> produits = [
   ),
   Produits(
     id: 1,
-    nom: "Manette PS4",
-    description: "Découvrez la superbe manette PS4 pour vos jeux",
+    nom: "Manette PS3",
+    description: "Découvrez la superbe manette PS3 pour vos jeux",
     categorie: 4,
     images: ["assets/images/gaming/Manette_PS4.png"],
-    prix: 8500,
+    prix: 5000,
     prixBase: 10000,
   ),
   Produits(
     id: 1,
     nom: "Manette PS4",
     description: "Découvrez la superbe manette PS4 pour vos jeux",
-    categorie: 4,
+    categorie: 1,
     images: ["assets/images/gaming/Manette_PS4.png"],
     prix: 8500,
     prixBase: 10000,
   ),
   Produits(
     id: 1,
-    nom: "Manette PS4",
+    nom: "DELL Latitude 5480",
     description: "Découvrez la superbe manette PS4 pour vos jeux",
-    categorie: 4,
+    categorie: 2,
     images: ["assets/images/gaming/Manette_PS4.png"],
-    prix: 8500,
-    prixBase: 10000,
+    prix: 165000,
+    prixBase: 180000,
   ),
   Produits(
-    id: 1,
+    id: 3,
     nom: "HP Envy",
     description: "Découvrez la superbe manette PS4 pour vos jeux",
     categorie: 2,
     images: ["assets/images/ordinateurs/HP_envy.png"],
-    prix: 200000,
+    prix: 220000,
     prixBase: 240000,
   ),
   Produits(
@@ -59,7 +59,7 @@ List<Produits> produits = [
     id: 1,
     nom: "Manette PS4",
     description: "Découvrez la superbe manette PS4 pour vos jeux",
-    categorie: 4,
+    categorie: 3,
     images: ["assets/images/gaming/Manette_PS4.png"],
     prix: 8500,
     prixBase: 10000,
@@ -68,7 +68,7 @@ List<Produits> produits = [
     id: 1,
     nom: "Manette PS4",
     description: "Découvrez la superbe manette PS4 pour vos jeux",
-    categorie: 4,
+    categorie: 3,
     images: ["assets/images/gaming/Manette_PS4.png"],
     prix: 8500,
     prixBase: 10000,

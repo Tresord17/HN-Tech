@@ -52,12 +52,14 @@ class _LoginPageState extends State<LoginPage> {
         child: SingleChildScrollView(
           child: Padding(
             padding: const EdgeInsets.all(24.0),
-            child: Container(
-              width: isWideScreen ? 500 : double.infinity,
-              padding: const EdgeInsets.all(32.0),
-              decoration: BoxDecoration(
+            child: Card(
+              elevation: 12,
+              child: Container(
+                width: isWideScreen ? 500 : double.infinity,
+                padding: const EdgeInsets.all(32.0),
+                decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(16),
-                  border: Border.all(width: 5, color: Couleur.bleu)
+
                   // boxShadow: [
                   //   BoxShadow(
                   //     color: Colors.grey.withOpacity(0.5),
@@ -66,136 +68,138 @@ class _LoginPageState extends State<LoginPage> {
                   //     offset: const Offset(0, 3),
                   //   ),
                   // ],
-                  ),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const Text(
-                    'Bienvenue',
-                    style: TextStyle(
-                      fontSize: 32,
-                      fontWeight: FontWeight.bold,
-                      color: Couleur.bleu,
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    'Connectez-vous pour continuer',
-                    style: TextStyle(
-                      fontSize: 16,
-                      color: Couleur.gris,
-                    ),
-                  ),
-                  const SizedBox(height: 24),
-                  // Champ "Email"
-                  TextField(
-                    controller: emailID,
-                    decoration: InputDecoration(
-                      labelText: 'Email',
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(8),
+                ),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Text(
+                      'Bienvenue',
+                      style: TextStyle(
+                        fontSize: 32,
+                        fontWeight: FontWeight.bold,
+                        color: Couleur.bleu,
                       ),
-                      prefixIcon: const Icon(Icons.email),
                     ),
-                  ),
-                  const SizedBox(height: 16),
-                  // Champ "Mot de passe"
-                  TextField(
-                    controller: password,
-                    obscureText: true,
-                    decoration: InputDecoration(
-                      labelText: 'Mot de passe',
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(8),
+                    const SizedBox(height: 8),
+                    Text(
+                      'Connectez-vous pour continuer',
+                      style: TextStyle(
+                        fontSize: 16,
+                        color: Couleur.gris,
                       ),
-                      prefixIcon: const Icon(Icons.lock),
                     ),
-                  ),
-                  const SizedBox(height: 24),
-                  // Bouton de connexion
-                  ElevatedButton(
-                    onPressed: () async {
-                      String email = emailID.text;
-                      String pwd = password.text;
+                    const SizedBox(height: 24),
+                    // Champ "Email"
+                    TextField(
+                      controller: emailID,
+                      decoration: InputDecoration(
+                        labelText: 'Email',
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        prefixIcon: const Icon(Icons.email),
+                      ),
+                    ),
+                    const SizedBox(height: 16),
+                    // Champ "Mot de passe"
+                    TextField(
+                      controller: password,
+                      obscureText: true,
+                      decoration: InputDecoration(
+                        labelText: 'Mot de passe',
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        prefixIcon: const Icon(Icons.lock),
+                      ),
+                    ),
+                    const SizedBox(height: 24),
+                    // Bouton de connexion
+                    ElevatedButton(
+                      onPressed: () async {
+                        String email = emailID.text;
+                        String pwd = password.text;
 
-                      try {
-                        // Appel de la méthode signIn du service AuthService
-                        User? user = await authService.signIn(email, pwd);
+                        try {
+                          // Appel de la méthode signIn du service AuthService
+                          User? user = await authService.signIn(email, pwd);
 
-                        if (user != null) {
-                          // Connexion réussie, redirection vers la page d'accueil
-                          Navigator.pushReplacementNamed(
-                              context, RouteGenerator.pageAccueil);
-                        } else {
-                          // Connexion échouée, afficher un message d'erreur
+                          if (user != null) {
+                            // Connexion réussie, redirection vers la page d'accueil
+                            Navigator.pushReplacementNamed(
+                                context, RouteGenerator.pageAccueil);
+                          } else {
+                            // Connexion échouée, afficher un message d'erreur
+                            _showError(
+                                'Erreur de connexion. Vérifiez vos identifiants.');
+                          }
+                        } catch (e) {
                           _showError(
-                              'Erreur de connexion. Vérifiez vos identifiants.');
+                              "Erreur lors de la connexion: ${e.toString()}");
                         }
-                      } catch (e) {
-                        _showError(
-                            "Erreur lors de la connexion: ${e.toString()}");
-                      }
-                    },
-                    style: ElevatedButton.styleFrom(
-                      minimumSize: const Size(double.infinity, 50),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(8),
+                      },
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Couleur.bleu,
+                        minimumSize: const Size(double.infinity, 50),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                      ),
+                      child: const Text(
+                        'Se connecter',
+                        style: TextStyle(fontSize: 18, color: Colors.white),
                       ),
                     ),
-                    child: const Text(
-                      'Se connecter',
-                      style: TextStyle(fontSize: 18),
-                    ),
-                  ),
 
-                  const SizedBox(height: 16),
-                  Center(
-                    child: TextButton(
-                      onPressed: () {
-                        // Gérer l'oubli du mot de passe
+                    const SizedBox(height: 16),
+                    Center(
+                      child: TextButton(
+                        onPressed: () {
+                          // Gérer l'oubli du mot de passe
+                        },
+                        child: const Text(
+                          'Mot de passe oublié ?',
+                          style: TextStyle(color: Couleur.rouge),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 16),
+                    // Bouton de connexion avec Google
+                    ElevatedButton.icon(
+                      onPressed: () async {
+                        // Gérer la connexion Google
                       },
-                      child: const Text(
-                        'Mot de passe oublié ?',
-                        style: TextStyle(color: Couleur.rouge),
+                      icon: const FaIcon(
+                        FontAwesomeIcons.google,
+                        color: Colors.white,
+                      ),
+                      label: const Text(
+                        'Se connecter avec Google',
+                        style: TextStyle(color: Colors.white),
+                      ),
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Couleur.rouge,
+                        minimumSize: const Size(double.infinity, 50),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(8),
+                        ),
                       ),
                     ),
-                  ),
-                  const SizedBox(height: 16),
-                  // Bouton de connexion avec Google
-                  ElevatedButton.icon(
-                    onPressed: () async {
-                      // Gérer la connexion Google
-                    },
-                    icon: const FaIcon(
-                      FontAwesomeIcons.google,
-                      color: Colors.white,
-                    ),
-                    label: const Text(
-                      'Se connecter avec Google',
-                      style: TextStyle(color: Colors.white),
-                    ),
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Couleur.rouge,
-                      minimumSize: const Size(double.infinity, 50),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(8),
+                    const SizedBox(height: 16),
+                    Center(
+                      child: TextButton(
+                        onPressed: () {
+                          Navigator.pushNamed(context, RouteGenerator.signup);
+                        },
+                        child: const Text(
+                          'Vous n\'avez pas de compte ? Créez-en un',
+                          style: TextStyle(color: Couleur.bleuClair),
+                        ),
                       ),
                     ),
-                  ),
-                  const SizedBox(height: 16),
-                  Center(
-                    child: TextButton(
-                      onPressed: () {
-                        Navigator.pushNamed(context, RouteGenerator.signup);
-                      },
-                      child: const Text(
-                        'Vous n\'avez pas de compte ? Créez-en un',
-                        style: TextStyle(color: Couleur.bleuClair),
-                      ),
-                    ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           ),

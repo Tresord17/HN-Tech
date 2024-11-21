@@ -61,7 +61,8 @@ class VoirElement extends StatelessWidget {
       onTap: () {
         Navigator.push(
           context,
-          MaterialPageRoute(builder: (context) => Article(indice: indice)),
+          MaterialPageRoute(
+              builder: (context) => Article(indice: indice, liste: produits)),
         );
       },
       child: Column(
