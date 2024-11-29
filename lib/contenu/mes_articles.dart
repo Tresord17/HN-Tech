@@ -101,3 +101,7 @@ List<Produits> produits = [
     prixBase: 10000,
   )
 ];
+
+void supprimerProduit(Produits produit) {
+  produits.remove(produit); // Retire le produit de la liste
+}

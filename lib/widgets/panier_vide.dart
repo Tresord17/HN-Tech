@@ -1,6 +1,6 @@
 //Panier vide
 import 'package:flutter/material.dart';
-import 'package:hn_tech/routes.dart';
+import 'package:go_router/go_router.dart';
 import 'package:hn_tech/widgets/style.dart';
 
 class ShoppingCartEmpty extends StatelessWidget {
@@ -24,7 +24,8 @@ class ShoppingCartEmpty extends StatelessWidget {
           text: "Voir le catalogue",
           onPressed: () {
             // Logique de navigation vers la page de produits
-            Navigator.pushNamed(context, RouteGenerator.pageAccueil);
+            // Navigator.pushNamed(context, RouteGenerator.pageAccueil);
+            context.go('/');
           },
         ),
         const SizedBox(height: 30),

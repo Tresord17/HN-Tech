@@ -1,9 +1,10 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:go_router/go_router.dart';
 import 'package:hn_tech/backend/auth.dart';
-import 'package:hn_tech/routes.dart';
 import 'package:hn_tech/widgets/style.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -36,6 +37,24 @@ class _LoginPageState extends State<LoginPage> {
     );
   }
 
+  // Méthode pour afficher l'indicateur de chargement
+  void _showLoadingDialog() {
+    showDialog(
+      context: context,
+      barrierDismissible: false, // Empêche de fermer en cliquant à l'extérieur
+      builder: (context) => Center(
+        child: CircularProgressIndicator(
+          valueColor: AlwaysStoppedAnimation(Couleur.bleu),
+        ),
+      ),
+    );
+  }
+
+  // Méthode pour masquer l'indicateur de chargement
+  void _hideLoadingDialog() {
+    Navigator.of(context).pop();
+  }
+
   @override
   void dispose() {
     emailID.dispose();
@@ -59,15 +78,6 @@ class _LoginPageState extends State<LoginPage> {
                 padding: const EdgeInsets.all(32.0),
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(16),
-
-                  // boxShadow: [
-                  //   BoxShadow(
-                  //     color: Colors.grey.withOpacity(0.5),
-                  //     spreadRadius: 5,
-                  //     blurRadius: 10,
-                  //     offset: const Offset(0, 3),
-                  //   ),
-                  // ],
                 ),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
@@ -121,22 +131,40 @@ class _LoginPageState extends State<LoginPage> {
                         String email = emailID.text;
                         String pwd = password.text;
 
+                        // Afficher le spinner de chargement
+                        _showLoadingDialog();
+
                         try {
                           // Appel de la méthode signIn du service AuthService
                           User? user = await authService.signIn(email, pwd);
 
                           if (user != null) {
-                            // Connexion réussie, redirection vers la page d'accueil
-                            Navigator.pushReplacementNamed(
-                                context, RouteGenerator.pageAccueil);
+                            // Connexion réussie, récupérer les données utilisateur
+                            DocumentSnapshot userDoc = await FirebaseFirestore.instance
+                                .collection('users')
+                                .doc(user.uid)
+                                .get();
+
+                            String userRole = userDoc.get('role');
+
+                            // Fermer le spinner avant la navigation
+                            _hideLoadingDialog();
+
+                            // Redirection selon le rôle
+                            if (userRole == 'vendor') {
+                              context.go('/vendeur');
+                            } else {
+                              context.go('/');
+                            }
                           } else {
-                            // Connexion échouée, afficher un message d'erreur
-                            _showError(
-                                'Erreur de connexion. Vérifiez vos identifiants.');
+                            // Fermer le spinner et afficher un message d'erreur
+                            _hideLoadingDialog();
+                            _showError('Erreur de connexion. Vérifiez vos identifiants.');
                           }
                         } catch (e) {
-                          _showError(
-                              "Erreur lors de la connexion: ${e.toString()}");
+                          // Fermer le spinner et afficher une erreur
+                          _hideLoadingDialog();
+                          _showError("Erreur lors de la connexion : ${e.toString()}");
                         }
                       },
                       style: ElevatedButton.styleFrom(
@@ -151,7 +179,6 @@ class _LoginPageState extends State<LoginPage> {
                         style: TextStyle(fontSize: 18, color: Colors.white),
                       ),
                     ),
-
                     const SizedBox(height: 16),
                     Center(
                       child: TextButton(
@@ -190,7 +217,7 @@ class _LoginPageState extends State<LoginPage> {
                     Center(
                       child: TextButton(
                         onPressed: () {
-                          Navigator.pushNamed(context, RouteGenerator.signup);
+                          context.go('/signup');
                         },
                         child: const Text(
                           'Vous n\'avez pas de compte ? Créez-en un',

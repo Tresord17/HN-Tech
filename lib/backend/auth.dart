@@ -1,3 +1,4 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:hn_tech/pages/page_accueil.dart';
@@ -5,7 +6,8 @@ import 'package:hn_tech/pages/page_connexion.dart'; // Importez votre page d'acc
 
 class AuthService {
   // Cette méthode retourne un StreamBuilder pour gérer l'état de l'utilisateur
-  Widget loginService() {
+  final FirebaseAuth _auth = FirebaseAuth.instance;
+   Widget loginService() {
     return StreamBuilder(
       stream: FirebaseAuth.instance.authStateChanges(),
       builder: (context, snapshot) {
@@ -20,55 +22,51 @@ class AuthService {
     );
   }
 
-  // Méthode pour la création d'un compte utilisateur
-  Future<void> signUp(String emailID, String password) async {
+  Future<User?> signIn(String email, String password) async {
     try {
-      await FirebaseAuth.instance.createUserWithEmailAndPassword(
-        email: emailID,
+      UserCredential userCredential = await _auth.signInWithEmailAndPassword(
+        email: email,
         password: password,
       );
-      debugPrint("Compte créé avec succès !");
+      return userCredential.user;
     } on FirebaseAuthException catch (e) {
-      switch (e.code) {
-        case 'weak-password':
-          debugPrint('Le mot de passe fourni est trop faible.');
-          break;
-        case 'email-already-in-use':
-          debugPrint('Un compte existe déjà pour cet email.');
-          break;
-        default:
-          debugPrint('Erreur lors de l\'inscription: ${e.message}');
-      }
+      print('Erreur FirebaseAuth: ${e.code}');
+      rethrow;  // Renvoyer l'erreur
     } catch (e) {
-      debugPrint('Erreur : $e');
+      print('Erreur générique: $e');
+      rethrow;  // Renvoyer toute autre erreur
     }
   }
 
-  // Méthode pour se connecter avec email et mot de passe
-  Future<User?> signIn(String emailID, String password) async {
+  // Méthode pour la création d'un compte utilisateur
+  Future<void> signUp(String emailID, String password, String role) async {
     try {
-      UserCredential userCredential =
-          await FirebaseAuth.instance.signInWithEmailAndPassword(
-        email: emailID,
-        password: password,
-      );
-      debugPrint("Connexion réussie !");
-      return userCredential.user; // Retourne l'utilisateur connecté
+      // Crée un compte utilisateur avec Firebase Auth
+      UserCredential userCredential = await FirebaseAuth.instance
+          .createUserWithEmailAndPassword(email: emailID, password: password);
+
+      // Ajoute des informations supplémentaires dans Firestore
+      await FirebaseFirestore.instance
+          .collection('users') // Nom de la collection
+          .doc(userCredential.user!.uid) // ID utilisateur unique
+          .set({
+        'email': emailID, // L'email de l'utilisateur
+        'role': role, // Rôle (user ou vendor)
+        'createdAt': DateTime.now(), // Date de création
+      });
+
+      debugPrint("Compte créé avec succès et rôle défini !");
     } on FirebaseAuthException catch (e) {
-      switch (e.code) {
-        case 'user-not-found':
-          debugPrint('Aucun utilisateur trouvé pour cet email.');
-          break;
-        case 'wrong-password':
-          debugPrint('Le mot de passe est incorrect.');
-          break;
-        default:
-          debugPrint('Erreur lors de la connexion: ${e.message}');
+      if (e.code == 'weak-password') {
+        debugPrint('Le mot de passe est trop faible.');
+        throw 'Le mot de passe est trop faible';
+      } else if (e.code == 'email-already-in-use') {
+        debugPrint('Un compte existe déjà pour cet email.');
+        throw 'Un compte existe déjà pour cet email';
       }
-      return null; // En cas d'échec, retourne null
     } catch (e) {
-      debugPrint('Erreur inconnue : $e');
-      return null;
+      debugPrint('Erreur : $e');
+      throw 'Une erreur s\'est produite : $e';
     }
   }
 
@@ -82,3 +80,4 @@ class AuthService {
     }
   }
 }
+

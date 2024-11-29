@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:hn_tech/contenu/mes_categories.dart';
 import 'package:hn_tech/pages/page_categorie.dart';
 import 'package:hn_tech/provider/theme_provider.dart';
-import 'package:hn_tech/routes.dart'; // Assurez-vous que RouteGenerator est importé
+// Assurez-vous que RouteGenerator est importé
 import 'package:hn_tech/widgets/search_bar.dart';
 import 'package:hn_tech/widgets/style.dart';
 import 'package:provider/provider.dart';
@@ -50,8 +51,10 @@ class Appbar extends StatelessWidget implements PreferredSizeWidget {
                       )
                     : SizedBox(),
                 //Boutton Catalogue
-                bouttonEntete("Catalogue", Icon(Icons.shop_2), context,
-                    RouteGenerator.pageAccueil),
+                // bouttonEntete("Catalogue", Icon(Icons.shop_2), context,
+                //     RouteGenerator.pageAccueil),
+                    bouttonEntete("Catalogue", Icon(Icons.shop_2), context,
+                    '/'),
                 // Barre de recherche
                 largeurEcran > 700 ? Searchbar() : SizedBox(),
                 Row(
@@ -64,13 +67,16 @@ class Appbar extends StatelessWidget implements PreferredSizeWidget {
                       onSelected: (value) {
                         if (value == 'logout') {
                           FirebaseAuth.instance.signOut();
-                          Navigator.pushReplacementNamed(
-                              context, RouteGenerator.login);
+                          // Navigator.pushReplacementNamed(
+                          //     context, RouteGenerator.login);
+                          context.go('/login');
                         } else if (value == 'profile') {
-                          Navigator.pushNamed(
-                              context,
-                              RouteGenerator
-                                  .profil); // Remplacez par le nom de la route de la page "Mes informations"
+                          // Navigator.pushNamed(
+                          //     context,
+                          //     RouteGenerator
+                          //         .profil);
+                          // // Remplacez par le nom de la route de la page "Mes informations"
+                          context.go('/profile');
                         }
                       },
                       itemBuilder: (BuildContext context) => [
@@ -82,6 +88,10 @@ class Appbar extends StatelessWidget implements PreferredSizeWidget {
                           value: 'logout',
                           child: Text('Se déconnecter'),
                         ),
+                        PopupMenuItem<String>(
+                          value: 'login',
+                          child: Text('Se connecter'),
+                        ),
                       ],
                     ),
                   ],
@@ -89,7 +99,8 @@ class Appbar extends StatelessWidget implements PreferredSizeWidget {
 
                 IconButton(
                   onPressed: () {
-                    Navigator.pushNamed(context, RouteGenerator.panier);
+                    // Navigator.pushNamed(context, RouteGenerator.panier);
+                    context.go('/panier');
                   },
                   icon: Icon(
                     Icons.shopping_cart,
@@ -151,7 +162,8 @@ class Appbar extends StatelessWidget implements PreferredSizeWidget {
     double largeurEcran = MediaQuery.of(context).size.width;
     return TextButton.icon(
       onPressed: () {
-        Navigator.pushNamed(context, route);
+        // Navigator.pushNamed(context, route);
+        context.go(route);
       },
       label: largeurEcran > 700
           ? Text(

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:hn_tech/routes.dart';
+import 'package:go_router/go_router.dart';
 import 'package:hn_tech/widgets/style.dart'; // Assurez-vous que RouteGenerator est importé
 
 class ProfilePage extends StatefulWidget {
@@ -37,7 +37,8 @@ class _ProfilePageState extends State<ProfilePage> {
             onPressed: () async {
               // Déconnexion
               await _auth.signOut();
-              Navigator.pushReplacementNamed(context, RouteGenerator.login);
+              context.go('/login');
+              // Navigator.pushReplacementNamed(context, RouteGenerator.login);
             },
           ),
         ],

@@ -34,6 +34,8 @@ class ElementsPanier {
   double get prixTotal => produit.prix * quantite;
 }
 
+
+
 // class Panier {
 //   final List<ElementsPanier> _articles = [];
 //   List<ElementsPanier> get articles => _articles;

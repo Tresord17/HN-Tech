@@ -1,4 +1,6 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:hn_tech/routes.dart';
 import 'package:hn_tech/widgets/style.dart';
 import 'package:hn_tech/backend/auth.dart'; // Assurez-vous d'importer votre AuthService
@@ -19,6 +21,12 @@ class _SignUpPageState extends State<SignUpPage> {
 
   final AuthService authService = AuthService(); // Instance de AuthService
 
+  // Nouveau champ pour le rôle de l'utilisateur
+  String _selectedRole = 'user'; // Valeur par défaut (user)
+
+  // Liste des rôles disponibles
+  final List<String> _roles = ['user', 'vendor'];
+
   // Méthode pour gérer la création du compte
   Future<void> _createAccount() async {
     String fullName = _fullNameController.text;
@@ -32,9 +40,20 @@ class _SignUpPageState extends State<SignUpPage> {
     }
 
     try {
-      await authService.signUp(email, password);
-      Navigator.pushNamed(
-          context, RouteGenerator.login); // Redirection après inscription
+      // Appel à AuthService pour créer l'utilisateur avec le rôle
+      await authService.signUp(email, password, _selectedRole);
+
+      // Ajouter l'utilisateur dans Firestore avec son rôle
+      await FirebaseFirestore.instance.collection('users').add({
+        'fullName': fullName,
+        'email': email,
+        'role': _selectedRole, // Ajouter le rôle
+        'createdAt': DateTime.now(),
+      });
+
+      // Redirection après inscription réussie
+      // Navigator.pushNamed(context, RouteGenerator.login);
+      context.go('/login');
     } catch (e) {
       _showError("Erreur : ${e.toString()}");
     }
@@ -157,6 +176,23 @@ class _SignUpPageState extends State<SignUpPage> {
                         prefixIcon: const Icon(Icons.lock_outline),
                       ),
                     ),
+                    const SizedBox(height: 16),
+                    // Sélection du rôle
+                    DropdownButton<String>(
+                      value: _selectedRole,
+                      onChanged: (String? newRole) {
+                        setState(() {
+                          _selectedRole = newRole!;
+                        });
+                      },
+                      items: _roles
+                          .map<DropdownMenuItem<String>>((String role) {
+                        return DropdownMenuItem<String>(
+                          value: role,
+                          child: Text(role),
+                        );
+                      }).toList(),
+                    ),
                     const SizedBox(height: 32),
                     // Bouton "Créer un compte"
                     ElevatedButton(
@@ -177,7 +213,7 @@ class _SignUpPageState extends State<SignUpPage> {
                     Center(
                       child: TextButton(
                         onPressed: () {
-                          Navigator.pushNamed(context, RouteGenerator.login);
+                          context.go('/login');
                         },
                         child: const Text(
                           'Vous avez déjà un compte ? Connectez-vous',
