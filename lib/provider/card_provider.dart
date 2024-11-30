@@ -1,4 +1,6 @@
+import 'dart:convert';
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:hn_tech/contenu/classes_elements.dart';
 
 class CartProvider extends ChangeNotifier {
@@ -12,6 +14,32 @@ class CartProvider extends ChangeNotifier {
     return _cartItems.fold(0.0, (sum, item) => sum + item.prixTotal);
   }
 
+  // Constructor pour charger le panier depuis shared_preferences
+  CartProvider() {
+    _loadCartItems();
+  }
+
+  // Charger les articles du panier depuis shared_preferences
+  Future<void> _loadCartItems() async {
+    final prefs = await SharedPreferences.getInstance();
+    final String? cartData = prefs.getString('cart_items');
+    
+    if (cartData != null) {
+      List<dynamic> decodedData = jsonDecode(cartData);
+      _cartItems.addAll(
+        decodedData.map((item) => ElementsPanier.fromJson(item)).toList(),
+      );
+    }
+    notifyListeners();
+  }
+
+  // Sauvegarder les articles du panier dans shared_preferences
+  Future<void> _saveCartItems() async {
+    final prefs = await SharedPreferences.getInstance();
+    final List<Map<String, dynamic>> cartJson = _cartItems.map((item) => item.toJson()).toList();
+    await prefs.setString('cart_items', jsonEncode(cartJson));
+  }
+
   // Ajouter un produit au panier
   void ajouterPanier(Produits produit) {
     final index =
@@ -21,12 +49,14 @@ class CartProvider extends ChangeNotifier {
     } else {
       _cartItems.add(ElementsPanier(produit: produit));
     }
+    _saveCartItems(); // Sauvegarder après modification
     notifyListeners();
   }
 
   // Retirer un produit du panier
-  void retirerPanier(index) {
+  void retirerPanier(int index) {
     _cartItems.removeAt(index);
+    _saveCartItems(); // Sauvegarder après modification
     notifyListeners();
   }
 
@@ -34,6 +64,7 @@ class CartProvider extends ChangeNotifier {
   void ajouterQuantite(int index) {
     if (index >= 0) {
       _cartItems[index].quantite++;
+      _saveCartItems(); // Sauvegarder après modification
       notifyListeners();
     }
   }
@@ -46,6 +77,7 @@ class CartProvider extends ChangeNotifier {
       } else {
         _cartItems.removeAt(index); // Supprime le produit si quantité = 0
       }
+      _saveCartItems(); // Sauvegarder après modification
       notifyListeners();
     }
   }
@@ -53,6 +85,7 @@ class CartProvider extends ChangeNotifier {
   // Vider le panier
   void viderPanier() {
     _cartItems.clear(); // Correct : ajoutez les parenthèses
+    _saveCartItems(); // Sauvegarder après modification
     notifyListeners();
   }
 

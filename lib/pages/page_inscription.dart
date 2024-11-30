@@ -52,7 +52,7 @@ class _SignUpPageState extends State<SignUpPage> {
 
       // Redirection après inscription réussie
       // Navigator.pushNamed(context, RouteGenerator.login);
-      context.go('/login');
+      context.push('/login');
     } catch (e) {
       _showError("Erreur : ${e.toString()}");
     }
@@ -212,7 +212,7 @@ class _SignUpPageState extends State<SignUpPage> {
                     Center(
                       child: TextButton(
                         onPressed: () {
-                          context.go('/login');
+                          context.push('/login');
                         },
                         child: const Text(
                           'Vous avez déjà un compte ? Connectez-vous',

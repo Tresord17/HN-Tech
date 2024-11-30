@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:hn_tech/widgets/app_bar.dart';
+import 'package:hn_tech/widgets/drawer.dart';
 import 'package:hn_tech/widgets/pied_page.dart';
 import 'package:hn_tech/widgets/style.dart';
 
@@ -59,13 +60,14 @@ class MaPage extends StatelessWidget {
           size: 20 + largeurEcran * 0.01,
         ),
       ),
-      drawer: Drawer(
-        elevation: 5,
-        shadowColor: Couleur.bleu,
-        child: ListView(
-          children: [],
-        ),
-      ),
+      // drawer: Drawer(
+      //   elevation: 5,
+      //   shadowColor: Couleur.bleu,
+      //   child: ListView(
+      //     children: [],
+      //   ),
+      // ),
+      drawer: CustomDrawer(),
     );
   }
 }

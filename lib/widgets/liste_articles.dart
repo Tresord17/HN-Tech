@@ -29,7 +29,7 @@ class ListeArticle extends StatelessWidget {
           child: InkWell(
             onTap: () {
               //Accede au produit correspondant
-              context.go(
+              context.push(
                   '/catalogue/${liste[index].nom.replaceAll(" ", "_").toLowerCase()}',
                   extra: liste[index]);
             },

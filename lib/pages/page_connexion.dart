@@ -152,9 +152,9 @@ class _LoginPageState extends State<LoginPage> {
 
                             // Redirection selon le rôle
                             if (userRole == 'vendor') {
-                              context.go('/vendeur');
+                              context.push('/vendeur');
                             } else {
-                              context.go('/');
+                              context.push('/');
                             }
                           } else {
                             // Fermer le spinner et afficher un message d'erreur
@@ -217,7 +217,7 @@ class _LoginPageState extends State<LoginPage> {
                     Center(
                       child: TextButton(
                         onPressed: () {
-                          context.go('/signup');
+                          context.push('/signup');
                         },
                         child: const Text(
                           'Vous n\'avez pas de compte ? Créez-en un',

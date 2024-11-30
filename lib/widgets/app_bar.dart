@@ -16,6 +16,9 @@ class Appbar extends StatelessWidget implements PreferredSizeWidget {
   Widget build(BuildContext context) {
     double largeurEcran = MediaQuery.of(context).size.width;
 
+    // Récupérer l'utilisateur actuellement connecté
+    final User? user = FirebaseAuth.instance.currentUser;
+
     return PreferredSize(
       preferredSize: preferredSize,
       child: Column(
@@ -26,7 +29,7 @@ class Appbar extends StatelessWidget implements PreferredSizeWidget {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                //Botton Menu
+                // Button Menu
                 Tooltip(
                   message: "Voir le menu",
                   child: IconButton(
@@ -50,13 +53,10 @@ class Appbar extends StatelessWidget implements PreferredSizeWidget {
                         ),
                       )
                     : SizedBox(),
-                //Boutton Catalogue
-                // bouttonEntete("Catalogue", Icon(Icons.shop_2), context,
-                //     RouteGenerator.pageAccueil),
+                // Button Catalogue
                 TextButton.icon(
                   onPressed: () {
-                    // Navigator.pushNamed(context, route);
-                    context.go('/catalogue');
+                    context.push('/catalogue');
                   },
                   label: largeurEcran > 700
                       ? Text(
@@ -68,8 +68,7 @@ class Appbar extends StatelessWidget implements PreferredSizeWidget {
                   icon: Icon(Icons.shop_2),
                   style: ButtonStyle(
                       overlayColor: WidgetStatePropertyAll(Couleur.bleuClair),
-                      iconSize:
-                          WidgetStatePropertyAll(20 + largeurEcran * 0.01)),
+                      iconSize: WidgetStatePropertyAll(20 + largeurEcran * 0.01)),
                 ),
                 // Barre de recherche
                 largeurEcran > 700 ? Searchbar() : SizedBox(),
@@ -77,43 +76,42 @@ class Appbar extends StatelessWidget implements PreferredSizeWidget {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     ThemeIcon(),
-                    // Remplacer l'IconButton "S'identifier" par un PopupMenuButton
-                    PopupMenuButton<String>(
-                      position: PopupMenuPosition.under,
-                      icon: Icon(Icons.person),
-                      onSelected: (value) {
-                        if (value == 'logout') {
-                          FirebaseAuth.instance.signOut();
-                          // Navigator.pushReplacementNamed(
-                          //     context, RouteGenerator.login);
-                          context.go('/login');
-                        } else if (value == 'profile') {
-                          // Navigator.pushNamed(
-                          //     context,
-                          //     RouteGenerator
-                          //         .profil);
-                          // // Remplacez par le nom de la route de la page "Mes informations"
-                          context.go('/profile');
-                        }
-                      },
-                      itemBuilder: (BuildContext context) => [
-                        PopupMenuItem<String>(
-                          value: 'profile',
-                          child: Text('Mes informations'),
-                        ),
-                        PopupMenuItem<String>(
-                          value: 'logout',
-                          child: Text('Se déconnecter'),
-                        ),
-                        PopupMenuItem<String>(
-                          value: 'login',
-                          child: Text('Se connecter'),
-                        ),
-                      ],
-                    ),
+                    // Affichage de l'email si l'utilisateur est connecté
+                    user != null
+                        ? Text(
+                            user.email ?? "Email non disponible",
+                            style: TextStyle(
+                                color: Colors.white, fontSize: 16),
+                          )
+                        : PopupMenuButton<String>(
+                            position: PopupMenuPosition.under,
+                            icon: Icon(Icons.person),
+                            onSelected: (value) {
+                              if (value == 'logout') {
+                                FirebaseAuth.instance.signOut();
+                                context.push('/login');
+                              } else if (value == 'profile') {
+                                context.push('/profile');
+                              }
+                            },
+                            itemBuilder: (BuildContext context) => [
+                              PopupMenuItem<String>(
+                                value: 'profile',
+                                child: Text('Mes informations'),
+                              ),
+                              PopupMenuItem<String>(
+                                value: 'logout',
+                                child: Text('Se déconnecter'),
+                              ),
+                              PopupMenuItem<String>(
+                                value: 'login',
+                                child: Text('Se connecter'),
+                              ),
+                            ],
+                          ),
+                    BouttonPanier(),
                   ],
                 ),
-                BouttonPanier(),
               ],
             ),
           ),
@@ -137,7 +135,7 @@ class Appbar extends StatelessWidget implements PreferredSizeWidget {
                             final categorie = categories[index];
                             return TextButton(
                                 onPressed: () {
-                                  context.go(
+                                  context.push(
                                       '/categorie/${(categorie.nom.toLowerCase().replaceAll(" ", "_"))}',
                                       extra: categorie);
                                 },

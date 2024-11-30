@@ -22,7 +22,7 @@ class BouttonPanier extends StatelessWidget {
           IconButton(
             onPressed: () {
               // Navigator.pushNamed(context, RouteGenerator.panier);
-              context.go('/panier');
+              context.push('/panier');
             },
             icon: Icon(
               nombreArticlePanier == 0

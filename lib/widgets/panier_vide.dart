@@ -32,7 +32,7 @@ class ShoppingCartEmpty extends StatelessWidget {
           onPressed: () {
             // Logique de navigation vers la page de produits
             // Navigator.pushNamed(context, RouteGenerator.pageAccueil);
-            context.go('/');
+            context.push('/');
           },
         ),
         const SizedBox(height: 30),

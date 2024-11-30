@@ -30,7 +30,7 @@ class PageVendeur extends StatelessWidget {
           ),
           IconButton(
               onPressed: () {
-                context.go('/');
+                context.push('/');
               },
               icon: const Icon(Icons.home))
         ],

@@ -64,14 +64,14 @@ class PiedPage extends StatelessWidget {
                             .copyWith(fontSize: 11 + largeurEcran * 0.004)),
                     InkWell(
                         onTap: () {
-                          context.go('/catalogue');
+                          context.push('/catalogue');
                         },
                         child: Text("Catalogue",
                             style: Texte.piedNormal.copyWith(
                                 fontSize: 10 + largeurEcran * 0.004))),
                     InkWell(
                         onTap: () {
-                          context.go('/panier');
+                          context.push('/panier');
                         },
                         child: Text("Panier",
                             style: Texte.piedNormal.copyWith(

@@ -40,7 +40,7 @@ class VoirAussi extends StatelessWidget {
                   child: InkWell(
                     borderRadius: BorderRadius.circular(5),
                     onTap: () {
-                      context.go(
+                      context.push(
                           '/catalogue/${liste[index].nom.replaceAll(" ", "_").toLowerCase()}',
                           extra: liste[index]);
                     },

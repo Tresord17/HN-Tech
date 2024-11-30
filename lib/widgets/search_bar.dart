@@ -19,7 +19,7 @@ class Searchbar extends StatelessWidget {
           saisi = text;
         },
         onSubmitted: (saisi) {
-          context.go('/recherche', extra: saisi);
+          context.push('/recherche', extra: saisi);
         },
         textAlignVertical: TextAlignVertical(y: 0),
         decoration: InputDecoration(
@@ -33,7 +33,7 @@ class Searchbar extends StatelessWidget {
                 style: ButtonStyle(
                     backgroundColor: WidgetStatePropertyAll(Couleur.jaune)),
                 onPressed: () {
-                  context.go('/recherche', extra: saisi);
+                  context.push('/recherche', extra: saisi);
                 },
                 icon: Icon(
                   Icons.search,
