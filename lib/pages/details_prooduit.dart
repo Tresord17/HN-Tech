@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:hn_tech/contenu/classes_elements.dart';
+import 'package:hn_tech/contenu/mes_articles.dart';
 import 'package:hn_tech/pages/page_custum.dart';
 import 'package:hn_tech/provider/card_provider.dart';
 import 'package:hn_tech/widgets/reduction.dart';
@@ -8,10 +9,10 @@ import 'package:hn_tech/widgets/voir_aussi.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
-class Article extends StatelessWidget {
-  final int indice;
-  final List<Produits> liste;
-  const Article({required this.indice, required this.liste, super.key});
+class PageDetailsProduit extends StatelessWidget {
+  final Produits produit;
+  const PageDetailsProduit(
+      {required this.produit, super.key, required String nom});
 
   @override
   Widget build(BuildContext context) {
@@ -23,22 +24,22 @@ class Article extends StatelessWidget {
               ? Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    ImagesArticle(indice: indice, liste: liste),
+                    ImagesArticle(produit: produit),
                     const SizedBox(width: 20),
-                    DetailsArticle(indice: indice, liste: liste),
+                    DetailsArticle(produit: produit),
                   ],
                 )
               : Column(
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
-                    ImagesArticle(indice: indice, liste: liste),
+                    ImagesArticle(produit: produit),
                     SizedBox(
                       height: 16,
                     ),
-                    DetailsArticle(indice: indice, liste: liste)
+                    DetailsArticle(produit: produit)
                   ],
                 ),
-          VoirAussi()
+          VoirAussi(liste: produits)
         ],
       ),
     );
@@ -46,9 +47,8 @@ class Article extends StatelessWidget {
 }
 
 class ImagesArticle extends StatelessWidget {
-  const ImagesArticle({super.key, required this.indice, required this.liste});
-  final List liste;
-  final int indice;
+  const ImagesArticle({super.key, required this.produit});
+  final Produits produit;
 
   @override
   Widget build(BuildContext context) {
@@ -64,11 +64,11 @@ class ImagesArticle extends StatelessWidget {
             child: ClipRRect(
               borderRadius: BorderRadius.circular(10),
               child: Image.asset(
-                liste[indice].images[0],
+                produit.images[0],
               ),
             ),
           ),
-          liste[indice].images.length > 1
+          produit.images.length > 1
               ? Container(
                   margin: const EdgeInsets.only(top: 10, left: 15, bottom: 24),
                   height: 64,
@@ -80,14 +80,14 @@ class ImagesArticle extends StatelessWidget {
                         crossAxisSpacing: 8,
                         childAspectRatio: 0.6,
                         mainAxisSpacing: 8),
-                    itemCount: liste[indice].images.length,
+                    itemCount: produit.images.length,
                     itemBuilder: (BuildContext context, int index) {
                       return InkWell(
                         onTap: () {},
                         child: SizedBox(
                             height: 128,
                             width: 128,
-                            child: Image.asset(liste[indice].images[index])),
+                            child: Image.asset(produit.images[index])),
                       );
                     },
                   ),
@@ -100,10 +100,10 @@ class ImagesArticle extends StatelessWidget {
 }
 
 class DetailsArticle extends StatelessWidget {
-  DetailsArticle({super.key, required this.indice, required this.liste});
+  DetailsArticle({super.key, required this.produit});
   final formatPrix = NumberFormat("#,##0", "fr_FR");
-  final int indice;
-  final List<Produits> liste;
+
+  final Produits produit;
 
   @override
   Widget build(BuildContext context) {
@@ -115,7 +115,7 @@ class DetailsArticle extends StatelessWidget {
           margin: EdgeInsets.only(bottom: 12),
           child: Align(
             child: Text(
-              liste[indice].nom, // Nom de l'article
+              produit.nom, // Nom de l'article
               style: Texte.titre,
             ),
           ),
@@ -125,7 +125,7 @@ class DetailsArticle extends StatelessWidget {
           children: [
             const Text("Informations sur l'article", style: Texte.sousTitre),
             Text(
-              liste[indice].description,
+              produit.description,
               style: Texte.description,
               textAlign: TextAlign.justify,
             ),
@@ -135,46 +135,50 @@ class DetailsArticle extends StatelessWidget {
           height: 16,
         ),
         Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text(
-              "${formatPrix.format(liste[indice].prix)} FCFA", // Nom de l'article
+          Text("${formatPrix.format(produit.prix)} FCFA", // Nom de l'article
               style: Texte.prix.copyWith(
                   fontSize: 18 + largeurEcran * 0.01,
                   fontFamily: "RobotoBlack")),
           const SizedBox(width: 25), //Affichage de la reduction
-          if (liste[indice].prix < liste[indice].prixBase)
+          if (produit.prix < produit.prixBase)
             Reduction(
-              liste: liste,
-              indice: indice,
+              produit: produit,
             )
           else
             SizedBox(),
         ]),
-        Card(
-          elevation: 8,
-          child: Container(
-            margin: EdgeInsets.only(top: 20),
-            decoration: BoxDecoration(
-                color: Couleur.bleu, borderRadius: BorderRadius.circular(5)),
-            height: 48,
-            width: largeurEcran * 0.5,
-            child: TextButton.icon(
+        SizedBox(height: 8),
+        Tooltip(
+          message: "Ajouter le produit ${produit.nom} au panier",
+          child: ElevatedButton.icon(
+              style: ElevatedButton.styleFrom(
+                  padding: EdgeInsets.symmetric(horizontal: 24),
+                  backgroundColor: Couleur.bleu,
+                  overlayColor: Couleur.bleuClair,
+                  elevation: 8,
+                  minimumSize: Size(
+                      largeurEcran > 700 ? largeurEcran * 0.5 : double.infinity,
+                      48),
+                  shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.all(
+                    Radius.circular(8),
+                  ))),
               onPressed: () {
                 Provider.of<CartProvider>(context, listen: false)
-                    .ajouterPanier(liste[indice]);
+                    .ajouterPanier(produit);
                 ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-                    duration: Durations.medium1,
+                    duration: Durations.long1,
                     content: Text("Produit ajouté au panier avec succes")));
               },
+              icon: Icon(
+                Icons.shopping_cart,
+                color: Colors.white,
+              ),
               label: Text(
                 "Ajouter au panier",
-                style: Texte.texteBlanc.copyWith(
-                  fontSize: 12 + largeurEcran * 0.005,
-                ),
+                style: Texte.sousTitre.copyWith(color: Colors.white),
                 textAlign: TextAlign.center,
-              ),
-              icon: Icon(Icons.shopping_cart),
-            ),
-          ),
+              )),
         )
       ],
     );

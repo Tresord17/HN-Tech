@@ -1,9 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:hn_tech/backend/produit_service.dart';
 import 'package:hn_tech/contenu/mes_articles.dart';
-
-import 'package:hn_tech/contenu/classes_elements.dart'; // Import de la classe Produits
-import 'package:hn_tech/pages/article.dart';
 import 'package:hn_tech/widgets/style.dart';
 
 class ListeProduitsPage extends StatelessWidget {
@@ -21,9 +18,9 @@ class ListeProduitsPage extends StatelessWidget {
         child: GridView.builder(
           gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
             maxCrossAxisExtent: 200, // Largeur max de chaque carte
-            childAspectRatio: 0.75,  // Ratio hauteur/largeur des cartes
-            crossAxisSpacing: 16,    // Espacement horizontal
-            mainAxisSpacing: 16,     // Espacement vertical
+            childAspectRatio: 0.75, // Ratio hauteur/largeur des cartes
+            crossAxisSpacing: 16, // Espacement horizontal
+            mainAxisSpacing: 16, // Espacement vertical
           ),
           itemCount: produits.length, // Nombre total de produits
           itemBuilder: (context, index) {
@@ -33,17 +30,16 @@ class ListeProduitsPage extends StatelessWidget {
               elevation: 8,
               child: InkWell(
                 onTap: () {
-  Navigator.push(
-    context,
-    MaterialPageRoute(
-      builder: (context) => DetailsProduitsPage(
-        produit: produit,
-        onDelete: () {},
-      ),
-    ),
-  );
-},
-
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => DetailsProduitsPage(
+                        produit: produit,
+                        onDelete: () {},
+                      ),
+                    ),
+                  );
+                },
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.start,
                   crossAxisAlignment: CrossAxisAlignment.center,

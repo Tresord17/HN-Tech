@@ -4,5 +4,5 @@ List<Categories> categories = [
   Categories(id: 1, nom: "Accessoires"),
   Categories(id: 2, nom: "Ordinateurs"),
   Categories(id: 3, nom: "Stockage de données"),
-  Categories(id: 4, nom: "Gaming et Jeux Vidéos")
+  Categories(id: 4, nom: "Equipements réseaux")
 ];

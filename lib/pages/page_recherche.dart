@@ -40,8 +40,12 @@ class _SearchPageState extends State<PageRecherche> {
                 'Aucun resultat ne correspond à votre recherche "${widget.query}"',
                 style: TextStyle(color: Couleur.rouge),
               )
-            : ListeArticle(
-                liste: resultatsRecherche,
+            : Container(
+                margin: EdgeInsets.only(top: 20),
+                height: 1024,
+                child: ListeArticle(
+                  liste: resultatsRecherche,
+                ),
               )
       ],
     ));

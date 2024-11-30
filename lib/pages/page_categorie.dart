@@ -1,18 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:hn_tech/contenu/classes_elements.dart';
 import 'package:hn_tech/contenu/mes_articles.dart';
-import 'package:hn_tech/contenu/mes_categories.dart';
 import 'package:hn_tech/pages/page_custum.dart';
 import 'package:hn_tech/widgets/style.dart';
 import 'package:hn_tech/widgets/tri_liste.dart';
 
 class PageCategorie extends StatelessWidget {
-  const PageCategorie({super.key, required this.indice});
-  final int indice;
+  const PageCategorie(
+      {super.key, required this.categorie, required String nom});
+  final Categories categorie;
   @override
   Widget build(BuildContext context) {
-    List<Produits> produitsCategorie = produits
-        .where((produits) => produits.categorie == categories[indice].id)
+    List<Produits> produitsl = produits;
+    List<Produits> produitsCategorie = produitsl
+        .where((produit) => produit.categorie == categorie.id)
         .toList();
 
     return MaPage(
@@ -25,7 +26,7 @@ class PageCategorie extends StatelessWidget {
               gradient: Couleur.bleuDegrade,
               borderRadius: BorderRadius.circular(5)),
           child: Text(
-            categories[indice].nom,
+            categorie.nom,
             textAlign: TextAlign.center,
             style: Texte.texteBlanc.copyWith(fontSize: 25),
             overflow: TextOverflow.ellipsis,

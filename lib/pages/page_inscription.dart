@@ -1,7 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:hn_tech/routes.dart';
 import 'package:hn_tech/widgets/style.dart';
 import 'package:hn_tech/backend/auth.dart'; // Assurez-vous d'importer votre AuthService
 
@@ -185,8 +184,8 @@ class _SignUpPageState extends State<SignUpPage> {
                           _selectedRole = newRole!;
                         });
                       },
-                      items: _roles
-                          .map<DropdownMenuItem<String>>((String role) {
+                      items:
+                          _roles.map<DropdownMenuItem<String>>((String role) {
                         return DropdownMenuItem<String>(
                           value: role,
                           child: Text(role),

@@ -25,26 +25,24 @@ class CartProvider extends ChangeNotifier {
   }
 
   // Retirer un produit du panier
-  void retirerPanier(Produits produit) {
-    _cartItems.removeWhere((item) => item.produit.id == produit.id);
+  void retirerPanier(index) {
+    _cartItems.removeAt(index);
     notifyListeners();
   }
 
   // Ajouter une quantité pour un produit
-  void ajouterQuantite(int idProduit) {
-    final index = _cartItems.indexWhere((item) => item.produit.id == idProduit);
+  void ajouterQuantite(int index) {
     if (index >= 0) {
-      _cartItems[index].quantite += 1;
+      _cartItems[index].quantite++;
       notifyListeners();
     }
   }
 
   // Réduire la quantité d'un produit
-  void reduireQuantite(int idProduit) {
-    final index = _cartItems.indexWhere((item) => item.produit.id == idProduit);
+  void reduireQuantite(int index) {
     if (index >= 0) {
       if (_cartItems[index].quantite > 1) {
-        _cartItems[index].quantite -= 1;
+        _cartItems[index].quantite--;
       } else {
         _cartItems.removeAt(index); // Supprime le produit si quantité = 0
       }

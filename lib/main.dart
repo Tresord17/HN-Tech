@@ -1,5 +1,4 @@
 import 'package:firebase_core/firebase_core.dart';
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:hn_tech/firebase_options.dart';
 import 'package:hn_tech/provider/card_provider.dart';
@@ -41,7 +40,6 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: Provider.of<ThemeProvider>(context).themeData,
       routerConfig: appRouter, // Configuration des routes via GoRouter
-      
     );
   }
 }

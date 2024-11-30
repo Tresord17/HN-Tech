@@ -12,10 +12,11 @@ class TriElements extends StatefulWidget {
 
 class _TriElementsState extends State<TriElements> {
   _TriElementsState();
-  late List<Produits> liste = widget.liste;
-  int tri = 0;
+
   @override
   Widget build(BuildContext context) {
+    List<Produits> liste = widget.liste;
+    int tri = 0;
     final double largeurEcran = MediaQuery.of(context).size.width;
     void ranger() {
       switch (tri) {

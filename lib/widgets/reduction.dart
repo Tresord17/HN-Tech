@@ -6,11 +6,10 @@ import 'package:intl/intl.dart';
 class Reduction extends StatelessWidget {
   const Reduction({
     super.key,
-    required this.indice,
-    required this.liste,
+    required this.produit,
   });
-  final int indice;
-  final List<Produits> liste;
+
+  final Produits produit;
 
   @override
   Widget build(BuildContext context) {
@@ -19,26 +18,25 @@ class Reduction extends StatelessWidget {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
-        Text("${formatPrix.format(liste[indice].prixBase)} FCFA",
+        Text("${formatPrix.format(produit.prixBase)} FCFA",
             style: TextStyle(
-                fontSize: 12 + largeurEcran * 0.006,
+                fontSize: 10 + largeurEcran * 0.006,
                 color: Couleur.gris,
                 decoration: TextDecoration.lineThrough)),
         SizedBox(
-          width: 4 + largeurEcran * 0.005,
+          width: largeurEcran * 0.01,
         ),
         Container(
           alignment: Alignment.center,
-          height: 28,
-          width: 24 + largeurEcran * 0.024,
+          padding: EdgeInsets.symmetric(horizontal: 4, vertical: 4),
           decoration: BoxDecoration(
               color: Couleur.jaune, borderRadius: BorderRadius.circular(8)),
           child: Text(
             //Calcul de la reduction
-            "\t${((((liste[indice].prixBase) - (liste[indice].prix)) * 100 / liste[indice].prixBase)).toInt()}%\t",
+            "\t${((((produit.prixBase) - (produit.prix)) * 100 / produit.prixBase)).toInt()}%\t",
             style: TextStyle(
                 fontWeight: FontWeight.bold,
-                fontSize: 12 + largeurEcran * 0.004,
+                fontSize: 10 + largeurEcran * 0.005,
                 color: Couleur.bleu),
           ),
         )

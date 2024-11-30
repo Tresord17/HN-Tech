@@ -8,6 +8,10 @@ class Themes {
     brightness: Brightness.light,
     primaryColor: Couleur.bleu,
     iconTheme: IconThemeData(size: 32),
+    floatingActionButtonTheme: FloatingActionButtonThemeData(
+        foregroundColor: Colors.white,
+        iconSize: 28,
+        backgroundColor: Couleur.bleu),
     iconButtonTheme: const IconButtonThemeData(
         style: ButtonStyle(
             iconColor: WidgetStatePropertyAll(Colors.white),
@@ -24,6 +28,10 @@ class Themes {
     brightness: Brightness.dark,
     primaryColor: Couleur.bleu,
     iconTheme: IconThemeData(size: 32),
+    floatingActionButtonTheme: FloatingActionButtonThemeData(
+        foregroundColor: Colors.white,
+        iconSize: 28,
+        backgroundColor: Couleur.bleu),
     iconButtonTheme: const IconButtonThemeData(
         style: ButtonStyle(
             iconColor: WidgetStatePropertyAll(Colors.white),

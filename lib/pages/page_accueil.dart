@@ -1,10 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:hn_tech/contenu/classes_elements.dart';
-import 'package:hn_tech/contenu/mes_articles.dart';
 import 'package:hn_tech/contenu/mes_categories.dart';
-import 'package:hn_tech/widgets/liste_articles.dart';
+import 'package:hn_tech/pages/page_catalogue.dart';
 import 'package:hn_tech/pages/page_custum.dart';
-import 'package:hn_tech/widgets/style.dart';
 
 class PageAccueil extends StatelessWidget {
   const PageAccueil({super.key});
@@ -14,7 +11,7 @@ class PageAccueil extends StatelessWidget {
     return MaPage(
       child: Column(
         children: [
-          Text("Notre catalogue chez HN Tech par categorie"),
+          Text("Bienvenu(e) sur HN Tech"),
           SizedBox(
             height: 20,
           ),
@@ -30,48 +27,6 @@ class PageAccueil extends StatelessWidget {
           ),
         ],
       ),
-    );
-  }
-}
-
-class CategorieArticles extends StatelessWidget {
-  const CategorieArticles({super.key, required this.indice});
-  final int indice;
-
-  @override
-  Widget build(BuildContext context) {
-    List<Categories> categoriesAcceuil = categories;
-    List<Produits> produitsCategorie = produits
-        .where((produits) => produits.categorie == categoriesAcceuil[indice].id)
-        .toList();
-    if (produitsCategorie.length > 5) {
-      produitsCategorie.length = 5;
-    }
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Container(
-            alignment: Alignment.center,
-            padding: EdgeInsets.symmetric(horizontal: 8, vertical: 8),
-            decoration: BoxDecoration(
-                gradient: Couleur.bleuDegrade,
-                borderRadius: BorderRadius.circular(5)),
-            child: TextButton(
-              onPressed: () {},
-              child: Text(
-                categoriesAcceuil[indice].nom,
-                textAlign: TextAlign.center,
-                style: Texte.texteBlanc.copyWith(fontSize: 20),
-                overflow: TextOverflow.ellipsis,
-              ),
-            )),
-        Container(
-          margin: EdgeInsets.symmetric(horizontal: 2),
-          height: 512,
-          child: ListeArticle(liste: produitsCategorie),
-        )
-      ],
     );
   }
 }

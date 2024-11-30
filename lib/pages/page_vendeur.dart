@@ -3,7 +3,6 @@ import 'package:go_router/go_router.dart';
 import 'package:hn_tech/backend/produit.dart';
 import 'package:hn_tech/widgets/style.dart';
 
-
 class PageVendeur extends StatelessWidget {
   const PageVendeur({super.key});
 
@@ -29,13 +28,11 @@ class PageVendeur extends StatelessWidget {
               // Gérer les paramètres
             },
           ),
-
-          IconButton(onPressed: (){
-            context.go('/');
-          }, icon:const Icon(Icons.home))
-         
-
-
+          IconButton(
+              onPressed: () {
+                context.go('/');
+              },
+              icon: const Icon(Icons.home))
         ],
       ),
       body: Padding(
@@ -61,21 +58,20 @@ class PageVendeur extends StatelessWidget {
                 mainAxisSpacing: 16,
                 children: [
                   _buildFeatureCard(
-  context,
-  title: 'Produits',
-  description: 'Ajoutez, modifiez ou supprimez vos produits.',
-  icon: Icons.shopping_cart,
-  color: Couleur.bleuClair,
-  onTap: () {
-    Navigator.push(
-      context,
-      MaterialPageRoute(
-        builder: (context) => ListeProduitsPage(),
-      ),
-    );
-  },
-),
-
+                    context,
+                    title: 'Produits',
+                    description: 'Ajoutez, modifiez ou supprimez vos produits.',
+                    icon: Icons.shopping_cart,
+                    color: Couleur.bleuClair,
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => ListeProduitsPage(),
+                        ),
+                      );
+                    },
+                  ),
                   _buildFeatureCard(
                     context,
                     title: 'Commandes',
@@ -133,38 +129,42 @@ class PageVendeur extends StatelessWidget {
     required Color color,
     required VoidCallback onTap,
   }) {
-    return GestureDetector(
+    final double largeurEcran = MediaQuery.of(context).size.width;
+    return InkWell(
       onTap: onTap,
       child: Card(
         elevation: 8,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(8),
         ),
         child: Padding(
-          padding: const EdgeInsets.all(16.0),
+          padding: const EdgeInsets.all(8),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               CircleAvatar(
-                radius: 30,
+                radius: 20 + largeurEcran * 0.01,
                 backgroundColor: color,
                 child: Icon(
                   icon,
-                  size: 30,
+                  size: 20 + largeurEcran * 0.01,
                   color: Colors.white,
                 ),
               ),
-              const SizedBox(height: 16),
+              const SizedBox(height: 8),
               Text(
                 title,
-                style: Texte.sousTitre,
+                style: Texte.sousTitre
+                    .copyWith(fontSize: 12 + largeurEcran * 0.004),
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: 8),
               Text(
                 description,
-                style: Texte.description,
+                style: Texte.description
+                    .copyWith(fontSize: 10 + largeurEcran * 0.004),
                 textAlign: TextAlign.center,
+                overflow: TextOverflow.ellipsis,
               ),
             ],
           ),

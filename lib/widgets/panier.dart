@@ -1,29 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:hn_tech/contenu/mes_articles.dart';
 import 'package:hn_tech/provider/card_provider.dart';
 import 'package:hn_tech/widgets/style.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
-
-class ShoppingCartHeader extends StatelessWidget {
-  const ShoppingCartHeader({
-    super.key,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      decoration: const BoxDecoration(
-          border: Border(bottom: BorderSide(width: .5, color: Couleur.bleu20))),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-        child: Row(
-          children: [Text("Panier", style: Texte.titre)],
-        ),
-      ),
-    );
-  }
-}
 
 //Panier non vide
 class ShoppingCardBody extends StatelessWidget {
@@ -34,11 +13,13 @@ class ShoppingCardBody extends StatelessWidget {
     double largeurEcran = MediaQuery.of(context).size.width;
     final panier = Provider.of<CartProvider>(context);
     final formatPrix = NumberFormat("#,##0", "fr_FR");
+
     return Column(
       mainAxisAlignment: MainAxisAlignment.spaceAround,
       children: [
+        // Liste des articles
         SizedBox(
-          height: 480,
+          height: 420,
           child: ListView.builder(
             itemCount: panier.cartItems.length,
             itemBuilder: (context, index) {
@@ -47,92 +28,95 @@ class ShoppingCardBody extends StatelessWidget {
                 elevation: 8,
                 child: Row(
                   children: [
+                    // Image de l'article
                     Container(
-                      // Image de l'article
-                      decoration:
-                          BoxDecoration(borderRadius: BorderRadius.circular(8)),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(8),
+                      ),
                       height: 120,
                       width: 120,
                       child: Image.asset(item.produit.images[0]),
                     ),
                     const SizedBox(width: 16),
-                    Column(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      mainAxisSize: MainAxisSize.max,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          item.produit.nom,
-                          style: Texte.sousTitre,
-                          overflow: TextOverflow.clip,
-                        ),
-                        Row(
-                          children: [
-                            Text(
-                              // Prix de l'article
-                              "${formatPrix.format(item.produit.prix)} FCFA",
-                              style: Texte.prix,
-                            ),
-                          ],
-                        ),
-                        Row(
-                          // Bouttons ajouter, retirer, supprimer
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            IconButton(
-                              style: IconButton.styleFrom(
-                                  backgroundColor: Couleur.bleu,
-                                  iconSize: 12 + largeurEcran * 0.01),
-                              icon: Icon(
+                    // Détails de l'article
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            item.produit.nom,
+                            style: Texte.sousTitre
+                                .copyWith(fontSize: 14 + largeurEcran * 0.004),
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                          const SizedBox(height: 8),
+                          Row(
+                            children: [
+                              // Boutons d'action
+                              iconActionButton(
+                                context,
+                                () => panier.ajouterQuantite(index),
+                                Couleur.bleu,
                                 Icons.add,
-                                color: Colors.white,
                               ),
-                              onPressed: () {
-                                panier.ajouterQuantite(index);
-                              },
-                            ),
-                            Container(
-                                // Quantite
-                                padding: EdgeInsets.symmetric(
-                                    horizontal: 4 + largeurEcran * 0.005),
-                                margin: EdgeInsets.symmetric(
-                                    horizontal: 4 + largeurEcran * 0.005),
-                                decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(4),
-                                    border: Border.all(
-                                        width: 2, color: Couleur.bleu)),
-                                child: Text(
-                                  "${item.quantite}",
-                                  style: Texte.sousTitre
-                                      .copyWith(color: Couleur.rouge),
-                                )),
-                            IconButton(
-                              style: IconButton.styleFrom(
-                                  backgroundColor: Couleur.bleu,
-                                  iconSize: 12 + largeurEcran * 0.01),
-                              icon: Icon(
+                              Card(
+                                margin: EdgeInsets.symmetric(horizontal: 8),
+                                elevation: 8,
+                                child: Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                      vertical: 8, horizontal: 16),
+                                  child: Text(
+                                    "${item.quantite}",
+                                    style: Texte.sousTitre.copyWith(
+                                      fontSize: 12 + largeurEcran * 0.004,
+                                      color: Couleur.rouge,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                              iconActionButton(
+                                context,
+                                () => panier.reduireQuantite(index),
+                                Couleur.bleu,
                                 Icons.remove,
-                                color: Colors.white,
                               ),
-                              onPressed: () {
-                                panier.reduireQuantite(index);
-                              },
-                            ),
-                            IconButton(
-                              style: IconButton.styleFrom(
-                                  backgroundColor: Couleur.rouge,
-                                  iconSize: 12 + largeurEcran * 0.01),
-                              icon: Icon(
+                              iconActionButton(
+                                context,
+                                () => panier.retirerPanier(index),
+                                Couleur.rouge,
                                 Icons.delete,
-                                color: Colors.white,
                               ),
-                              onPressed: () {
-                                panier.retirerPanier(produits[index]);
-                              },
+                            ],
+                          ),
+                          const SizedBox(height: 8),
+                          RichText(
+                            text: TextSpan(
+                              style: Texte.sousTitre.copyWith(
+                                  fontSize: 14 + largeurEcran * 0.004),
+                              children: [
+                                TextSpan(
+                                    text:
+                                        "${formatPrix.format(item.produit.prix)} x "),
+                                TextSpan(
+                                  text: "${item.quantite} ",
+                                  style: TextStyle(
+                                      color: Couleur.rouge,
+                                      fontWeight: FontWeight.bold),
+                                ),
+                                const TextSpan(text: "= "),
+                                TextSpan(
+                                  text:
+                                      "${formatPrix.format(item.prixTotal)} FCFA",
+                                  style: Texte.sousTitre.copyWith(
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: 16 + largeurEcran * 0.004,
+                                      color: Couleur.bleuClair),
+                                ),
+                              ],
                             ),
-                          ],
-                        )
-                      ],
+                          ),
+                        ],
+                      ),
                     ),
                   ],
                 ),
@@ -140,48 +124,46 @@ class ShoppingCardBody extends StatelessWidget {
             },
           ),
         ),
+        // Résumé du panier
         Container(
-          decoration: BoxDecoration(
-              border: Border.symmetric(
-                  horizontal: BorderSide(width: 4, color: Couleur.bleu))),
           alignment: Alignment.center,
-          padding: EdgeInsets.only(left: 4, top: 16),
+          margin: const EdgeInsets.only(top: 16),
           child: Column(
             children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(
-                    "Total  ${formatPrix.format(panier.prixTotal)} FCFA",
-                    style: Texte.prix,
+              Container(
+                width: largeurEcran * 0.64,
+                padding: const EdgeInsets.symmetric(horizontal: 24),
+                decoration: BoxDecoration(
+                  border: Border.all(color: Couleur.bleu),
+                  borderRadius:
+                      const BorderRadius.vertical(top: Radius.circular(8)),
+                ),
+                child: Text(
+                  textAlign: TextAlign.center,
+                  "Total  ${formatPrix.format(panier.prixTotal)} FCFA",
+                  style: Texte.prix.copyWith(
+                    fontSize: 14 + largeurEcran * 0.006,
                   ),
-                  const SizedBox(width: 4),
-                  IconButton(
-                      style:
-                          IconButton.styleFrom(backgroundColor: Couleur.rouge),
-                      onPressed: () {
-                        panier.viderPanier();
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(content: Text("Votre panier a été vidé")),
-                        );
-                      },
-                      icon: Icon(
-                        Icons.delete_rounded,
-                        color: Colors.white,
-                      ))
-                ],
+                ),
               ),
               ElevatedButton(
                 style: ElevatedButton.styleFrom(
-                    padding: EdgeInsets.symmetric(horizontal: 24),
-                    backgroundColor: Couleur.bleu,
-                    elevation: 8,
-                    minimumSize: Size(largeurEcran * 0.84, 60),
-                    shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(8))),
-                onPressed: () {},
+                  padding: const EdgeInsets.symmetric(horizontal: 24),
+                  backgroundColor: Couleur.bleu,
+                  foregroundColor: Couleur.bleuClair,
+                  elevation: 8,
+                  minimumSize: Size(largeurEcran * 0.64, 60),
+                  shape: const RoundedRectangleBorder(
+                    borderRadius: BorderRadius.vertical(
+                      bottom: Radius.circular(8),
+                    ),
+                  ),
+                ),
+                onPressed: () {
+                  // Action de paiement
+                },
                 child: Text(
-                  "Valider le paiement",
+                  "Passer au paiement",
                   style: Texte.sousTitre.copyWith(color: Colors.white),
                   textAlign: TextAlign.center,
                 ),
@@ -190,6 +172,26 @@ class ShoppingCardBody extends StatelessWidget {
           ),
         ),
       ],
+    );
+  }
+
+  Widget iconActionButton(BuildContext context, VoidCallback action,
+      Color couleur, IconData icone) {
+    double largeurEcran = MediaQuery.of(context).size.width;
+    return IconButton(
+      constraints: BoxConstraints(
+        minWidth: 16 + largeurEcran * 0.01, // Largeur minimale du bouton
+        minHeight: 16 + largeurEcran * 0.01, // Hauteur minimale du bouton
+      ),
+      iconSize: 12 + largeurEcran * 0.01,
+      style: IconButton.styleFrom(
+        backgroundColor: couleur,
+      ),
+      icon: Icon(
+        icone,
+        color: Colors.white,
+      ),
+      onPressed: action,
     );
   }
 }
