@@ -194,25 +194,58 @@ class _LoginPageState extends State<LoginPage> {
                     const SizedBox(height: 16),
                     // Bouton de connexion avec Google
                     ElevatedButton.icon(
-                      onPressed: () async {
-                        // Gérer la connexion Google
-                      },
-                      icon: const FaIcon(
-                        FontAwesomeIcons.google,
-                        color: Colors.white,
-                      ),
-                      label: const Text(
-                        'Se connecter avec Google',
-                        style: TextStyle(color: Colors.white),
-                      ),
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: Couleur.rouge,
-                        minimumSize: const Size(double.infinity, 50),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                      ),
-                    ),
+  onPressed: () async {
+    // Afficher l'indicateur de chargement
+    _showLoadingDialog();
+
+    try {
+      // Appel de la méthode signInWithGoogle
+      User? user = await authService.signInWithGoogle();
+
+      if (user != null) {
+        // Vérifier ou récupérer les données utilisateur dans Firestore
+        DocumentSnapshot userDoc = await FirebaseFirestore.instance
+            .collection('users')
+            .doc(user.uid)
+            .get();
+
+        String userRole = userDoc.get('role');
+
+        // Fermer le spinner avant la navigation
+        _hideLoadingDialog();
+
+        // Redirection selon le rôle
+        if (userRole == 'vendor') {
+          context.push('/vendeur');
+        } else {
+          context.push('/');
+        }
+      } else {
+        _hideLoadingDialog();
+        _showError('Connexion Google échouée.');
+      }
+    } catch (e) {
+      // Fermer le spinner et afficher une erreur
+      _hideLoadingDialog();
+      _showError("Erreur lors de la connexion avec Google : ${e.toString()}");
+    }
+  },
+  icon: const FaIcon(
+    FontAwesomeIcons.google,
+    color: Colors.white,
+  ),
+  label: const Text(
+    'Se connecter avec Google',
+    style: TextStyle(color: Colors.white),
+  ),
+  style: ElevatedButton.styleFrom(
+    backgroundColor: Couleur.rouge,
+    minimumSize: const Size(double.infinity, 50),
+    shape: RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(8),
+    ),
+  ),
+),
                     const SizedBox(height: 16),
                     Center(
                       child: TextButton(

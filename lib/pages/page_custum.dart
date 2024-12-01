@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:hn_tech/widgets/app_bar.dart';
 import 'package:hn_tech/widgets/drawer.dart';
 import 'package:hn_tech/widgets/pied_page.dart';
-import 'package:hn_tech/widgets/style.dart';
 
 class MaPage extends StatelessWidget {
   MaPage(

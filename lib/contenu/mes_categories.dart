@@ -1,4 +1,3 @@
-import 'package:hive/hive.dart';
 import 'package:hn_tech/contenu/classes_elements.dart';
 
 List<Categories> categories = [

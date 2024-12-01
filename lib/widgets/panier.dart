@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:hn_tech/provider/card_provider.dart';
 import 'package:hn_tech/widgets/style.dart';
 import 'package:intl/intl.dart';
@@ -160,7 +161,7 @@ class ShoppingCardBody extends StatelessWidget {
                   ),
                 ),
                 onPressed: () {
-                  // Action de paiement
+                  context.push('/paiement');
                 },
                 child: Text(
                   "Passer au paiement",

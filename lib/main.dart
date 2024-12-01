@@ -8,7 +8,6 @@ import 'package:hn_tech/provider/theme_provider.dart';
 import 'package:hn_tech/routes.dart'; // Import des routes définies
 import 'package:provider/provider.dart';
 
-import 'package:hive/hive.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 
 Future<void> main() async {

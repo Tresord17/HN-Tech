@@ -10,6 +10,7 @@ import 'package:hn_tech/pages/page_categorie.dart';
 import 'package:hn_tech/pages/page_connexion.dart';
 import 'package:hn_tech/pages/page_custum.dart';
 import 'package:hn_tech/pages/page_inscription.dart';
+import 'package:hn_tech/pages/page_paiement.dart';
 import 'package:hn_tech/pages/page_profile.dart';
 import 'package:hn_tech/pages/page_recherche.dart';
 import 'package:hn_tech/pages/page_panier.dart';
@@ -100,6 +101,10 @@ final GoRouter appRouter = GoRouter(
       path: '/apropos',
       builder: (context, state) => const PageAPropos(),
     ),
+    GoRoute(
+      path: '/paiement',
+      builder: (context,state)=> const PagePaiement(),
+    ),
   ],
   redirect: (context, state) {
     final isLoggedIn = FirebaseAuth.instance.currentUser !=
@@ -113,7 +118,7 @@ final GoRouter appRouter = GoRouter(
 
     // Si l'utilisateur n'est pas connecté et essaie d'accéder à une route privée
     if (!isLoggedIn &&
-        ['/profile', '/vendeur', '/panier'].contains(state.uri.toString())) {
+        ['/profile', '/vendeur', '/panier','/paiement'].contains(state.uri.toString())) {
       return '/login'; // Redirection vers la page de connexion
     }
 
