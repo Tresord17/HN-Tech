@@ -53,13 +53,13 @@ class ListeProduitsPage extends StatelessWidget {
                     const SizedBox(height: 8),
                     Text(
                       produit.nom, // Affiche le nom du produit
-                      style: Texte.sousTitre,
+                      style: Texte.sousTitre(context),
                       textAlign: TextAlign.center,
                     ),
                     const SizedBox(height: 4),
                     Text(
                       "${produit.prix} FCFA", // Affiche le prix
-                      style: Texte.prix,
+                      style: Texte.prix(context),
                     ),
                   ],
                 ),

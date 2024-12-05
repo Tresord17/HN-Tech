@@ -43,7 +43,7 @@ class ShoppingCartHeader extends StatelessWidget {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text("Panier", style: Texte.titre),
+            Text("Panier", style: Texte.titre(context)),
             if (!estVide)
               ElevatedButton.icon(
                 style: ElevatedButton.styleFrom(
@@ -67,7 +67,8 @@ class ShoppingCartHeader extends StatelessWidget {
                 },
                 label: Text(
                   "Vider le panier",
-                  style: Texte.texteBlanc,
+                  style:
+                      Texte.texteNormal(context).copyWith(color: Colors.white),
                 ),
                 icon: const Icon(
                   Icons.delete_rounded,

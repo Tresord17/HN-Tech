@@ -4,69 +4,72 @@ import 'package:hn_tech/widgets/drawer.dart';
 import 'package:hn_tech/widgets/pied_page.dart';
 
 class MaPage extends StatelessWidget {
-  MaPage(
-      {super.key,
-      required this.child,
-      this.avecPiedPage = true,
-      this.avecMarge = true,
-      this.avecAppbar = true});
+  MaPage({
+    super.key,
+    required this.child,
+    this.avecPiedPage = true,
+    this.avecMarge = true,
+    this.avecAppbar = true,
+  });
+
   final ScrollController _scrollController = ScrollController();
   final bool avecMarge;
   final bool avecAppbar;
   final bool avecPiedPage;
-
-  void scrollEnHaut() {
-    _scrollController.animateTo(0,
-        duration: const Duration(milliseconds: 750), curve: Curves.easeIn);
-  }
-
   final Widget child;
+
+  /// Fonction pour remonter jusqu'en haut de la page
+  void scrollEnHaut() {
+    _scrollController.animateTo(
+      0,
+      duration: const Duration(milliseconds: 750),
+      curve: Curves.easeInOut,
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
     double largeurEcran = MediaQuery.of(context).size.width;
     double hauteurEcran = MediaQuery.of(context).size.height;
+
     return Scaffold(
-      appBar: avecAppbar ? Appbar() : AppBar(),
-      body: CustomScrollView(
-        // Utilisation de CustomScrollView
-        controller: _scrollController,
-        slivers: [
-          SliverList(
-            delegate: SliverChildListDelegate(
-              [
+      appBar: avecAppbar
+          ? Appbar()
+          : null, // Utilisation de Appbar personnalisé ou AppBar par défaut
+      body: LayoutBuilder(
+        builder: (context, constraints) {
+          return SingleChildScrollView(
+            controller: _scrollController,
+            child: Column(
+              children: [
                 Container(
                   margin: avecMarge
-                      ? EdgeInsets.only(
-                          top: 0.015 * hauteurEcran,
-                          left: 0.025 * largeurEcran,
-                          right: 0.025 * largeurEcran,
-                          bottom: 0.015 * hauteurEcran)
-                      : EdgeInsets.only(),
+                      ? EdgeInsets.symmetric(
+                          vertical: 0.015 * hauteurEcran,
+                          horizontal: 0.025 * largeurEcran,
+                        )
+                      : EdgeInsets.zero,
                   child: child,
                 ),
-                if (avecPiedPage) PiedPage(),
+                if (avecPiedPage)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 20),
+                    child: const PiedPage(),
+                  ),
               ],
             ),
-          ),
-        ],
+          );
+        },
       ),
       floatingActionButton: FloatingActionButton(
-        tooltip: "Remonter au dessus de la page",
+        tooltip: "Remonter en haut de la page",
         onPressed: scrollEnHaut,
         child: Icon(
           Icons.arrow_upward,
           size: 20 + largeurEcran * 0.01,
         ),
       ),
-      // drawer: Drawer(
-      //   elevation: 5,
-      //   shadowColor: Couleur.bleu,
-      //   child: ListView(
-      //     children: [],
-      //   ),
-      // ),
-      drawer: CustomDrawer(),
+      drawer: MonDrawer(), // Ajout de MonDrawer comme prévu
     );
   }
 }

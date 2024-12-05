@@ -12,7 +12,7 @@ class Searchbar extends StatelessWidget {
     String saisi = "";
     return SizedBox(
       height: 60,
-      width: largeurEcran > 700 ? largeurEcran * 0.5 : double.infinity,
+      width: largeurEcran > 600 ? largeurEcran * 0.5 : double.infinity,
       child: TextField(
         onChanged: (text) {
           saisi = text;

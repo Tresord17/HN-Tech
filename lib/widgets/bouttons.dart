@@ -40,7 +40,7 @@ class BouttonPanier extends StatelessWidget {
                 padding: EdgeInsets.symmetric(horizontal: 5),
                 child: Text(
                   "$nombreArticlePanier",
-                  style: Texte.sousTitre,
+                  style: Texte.sousTitre(context),
                 ),
               ))
         ],
@@ -61,10 +61,10 @@ class ThemeIcon extends StatelessWidget {
       style: ButtonStyle(
           overlayColor: WidgetStateProperty.all(Colors.transparent),
           iconSize: WidgetStatePropertyAll(20 + largeurEcran * 0.01)),
-      label: largeurEcran > 870
+      label: (largeurEcran <= 600 && largeurEcran > 380) || largeurEcran > 874
           ? Text(
               "Theme",
-              style: Texte.entete.copyWith(fontSize: 12 + largeurEcran * 0.004),
+              style: Texte.entete(context),
             )
           : SizedBox(),
       iconAlignment:

@@ -21,14 +21,14 @@ class PageCategorie extends StatelessWidget {
       children: [
         Container(
           alignment: Alignment.center,
-          padding: EdgeInsets.symmetric(horizontal: 24),
+          padding: EdgeInsets.symmetric(horizontal: 24, vertical: 4),
           decoration: BoxDecoration(
               gradient: Couleur.bleuDegrade,
               borderRadius: BorderRadius.circular(5)),
           child: Text(
             categorie.nom,
             textAlign: TextAlign.center,
-            style: Texte.texteBlanc.copyWith(fontSize: 25),
+            style: Texte.titre(context).copyWith(color: Colors.white),
             overflow: TextOverflow.ellipsis,
           ),
         ),

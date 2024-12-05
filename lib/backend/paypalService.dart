@@ -7,8 +7,10 @@ class PaypalServices {
   final String domain = "https://api.sandbox.paypal.com"; // Testing mode
   // final String domain = "https://api.paypal.com"; // Production mode
 
-  final String clientId = 'AQwcWwzgBwqQxiS_Aq7TSkOE9_YvQJuW2hSMKvden3zjTRw5o50pb1sfH_Vga3G1ey63AaQ78qBo9HKi'; // Remplacez par vos identifiants
-  final String secret = 'ED34Pz7DKRGU-Uc_p41q9dNoNuL-hXM2Qu6UhjiUfMuVnCq2yqreti8Sfx9lbO9W0bZzMmwwx8wkYIwD';     // Remplacez par vos identifiants
+  final String clientId =
+      'AQwcWwzgBwqQxiS_Aq7TSkOE9_YvQJuW2hSMKvden3zjTRw5o50pb1sfH_Vga3G1ey63AaQ78qBo9HKi'; // Remplacez par vos identifiants
+  final String secret =
+      'ED34Pz7DKRGU-Uc_p41q9dNoNuL-hXM2Qu6UhjiUfMuVnCq2yqreti8Sfx9lbO9W0bZzMmwwx8wkYIwD'; // Remplacez par vos identifiants
 
   /// Obtient un token d'accès depuis PayPal
   Future<String?> getAccessToken() async {
@@ -60,8 +62,7 @@ class PaypalServices {
           if (approvalLink != null) {
             approvalUrl = approvalLink["href"];
           }
-          final executeLink = links.firstWhere(
-              (o) => o["rel"] == "execute",
+          final executeLink = links.firstWhere((o) => o["rel"] == "execute",
               orElse: () => null);
           if (executeLink != null) {
             executeUrl = executeLink["href"];

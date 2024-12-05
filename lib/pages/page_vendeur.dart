@@ -12,7 +12,7 @@ class PageVendeur extends StatelessWidget {
       appBar: AppBar(
         title: Text(
           'Tableau de bord vendeur',
-          style: Texte.entete,
+          style: Texte.entete(context),
         ),
         backgroundColor: Couleur.bleu,
         actions: [
@@ -42,12 +42,12 @@ class PageVendeur extends StatelessWidget {
           children: [
             Text(
               'Bienvenue dans votre espace vendeur',
-              style: Texte.titre,
+              style: Texte.titre(context),
             ),
             const SizedBox(height: 8),
             Text(
               'Ici, vous pouvez gérer vos produits, consulter vos ventes et accéder à d’autres fonctionnalités.',
-              style: Texte.texteNormal,
+              style: Texte.texteNormal(context),
             ),
             const SizedBox(height: 24),
             // Exemple de carte pour une fonctionnalité
@@ -154,15 +154,13 @@ class PageVendeur extends StatelessWidget {
               const SizedBox(height: 8),
               Text(
                 title,
-                style: Texte.sousTitre
-                    .copyWith(fontSize: 12 + largeurEcran * 0.004),
+                style: Texte.sousTitre(context),
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: 8),
               Text(
                 description,
-                style: Texte.description
-                    .copyWith(fontSize: 10 + largeurEcran * 0.004),
+                style: Texte.information(context),
                 textAlign: TextAlign.center,
                 overflow: TextOverflow.ellipsis,
               ),

@@ -53,7 +53,7 @@ final GoRouter appRouter = GoRouter(
         if (produit == null) {
           return ErrorPage();
         }
-        return PageDetailsProduit(produit: produit, nom: nom!);
+        return PageDetailsProduit(produit: produit);
       },
     ),
 
@@ -103,7 +103,7 @@ final GoRouter appRouter = GoRouter(
     ),
     GoRoute(
       path: '/paiement',
-      builder: (context,state)=> const PagePaiement(),
+      builder: (context, state) => const PagePaiement(),
     ),
   ],
   redirect: (context, state) {
@@ -118,7 +118,8 @@ final GoRouter appRouter = GoRouter(
 
     // Si l'utilisateur n'est pas connecté et essaie d'accéder à une route privée
     if (!isLoggedIn &&
-        ['/profile', '/vendeur', '/panier','/paiement'].contains(state.uri.toString())) {
+        ['/profile', '/vendeur', '/panier', '/paiement']
+            .contains(state.uri.toString())) {
       return '/login'; // Redirection vers la page de connexion
     }
 
