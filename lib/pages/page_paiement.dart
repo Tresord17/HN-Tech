@@ -1,81 +1,160 @@
-<<<<<<< HEAD
 import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:flutter_paypal_payment/flutter_paypal_payment.dart';
-
-class PagePaiementTest extends StatelessWidget {
-  const PagePaiementTest({Key? key}) : super(key: key);
-=======
-// ignore_for_file: use_build_context_synchronously
-
-import 'package:flutter/material.dart';
+import 'package:hn_tech/pages/page_saisie_numero.dart';
 import 'package:provider/provider.dart';
+
 import 'package:hn_tech/provider/card_provider.dart';
-import 'package:hn_tech/backend/paypalService.dart';
-import 'package:url_launcher/url_launcher.dart'; // Assurez-vous que le chemin est correct.
 
 class PagePaiement extends StatelessWidget {
-  const PagePaiement({super.key});
->>>>>>> 8ddb00c331d3544ce92c1bc76ea901b9083fb344
+  const PagePaiement({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
+    final cartProvider = Provider.of<CartProvider>(context);
+    final cartItems = cartProvider.cartItems;
+    final prixTotal = cartProvider.prixTotal;
+
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Test de paiement PayPal'),
+        title: const Text('Paiement'),
       ),
-      body: Center(
-        child: ElevatedButton(
-          onPressed: () {
-            log("Bouton pressé, ouverture de PayPal...");
-            _navigateToPaypalCheckout(context);
-          },
-          child: const Text('Payer avec PayPal'),
-        ),
+      body: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Padding(
+            padding: EdgeInsets.all(16.0),
+            child: Text(
+              'Résumé du panier',
+              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+            ),
+          ),
+          Expanded(
+            child: ListView.builder(
+              itemCount: cartItems.length,
+              itemBuilder: (context, index) {
+                final item = cartItems[index];
+                return ListTile(
+                  title: Text(item.produit.nom),
+                  subtitle: Text(
+                      'Quantité : ${item.quantite} - Prix total : ${item.prixTotal.toStringAsFixed(2)} FCFA'),
+                );
+              },
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.all(16.0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Total : ${prixTotal.toStringAsFixed(2)} FCFA',
+                  style: const TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                const SizedBox(height: 16),
+                // Bouton PayPal
+                ElevatedButton.icon(
+                  onPressed: () => _navigateToPaypalCheckout(
+                      context, prixTotal, cartProvider),
+                  label: const Text('Payer avec PayPal'),
+                  icon: const Icon(Icons.payment),
+                  style: ElevatedButton.styleFrom(
+                    foregroundColor: Colors.white,
+                    backgroundColor: Colors.blue[800],
+                  ),
+                ),
+                const SizedBox(height: 16),
+                // Boutons pour MTN Mobile Money et Orange Money
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceAround,
+                  children: [
+                    // Bouton MTN Mobile Money
+                    ElevatedButton(
+                      onPressed: () =>
+                          _processMTNMobileMoney(context, prixTotal),
+                      child: const Text(
+                        'MTN Mobile Money',
+                        style: TextStyle(fontWeight: FontWeight.bold),
+                      ),
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Colors.yellow[700],
+                        foregroundColor: Colors.black,
+                        padding: const EdgeInsets.symmetric(
+                            vertical: 12, horizontal: 24),
+                      ),
+                    ),
+                    // Bouton Orange Mobile Money
+                    ElevatedButton(
+                      onPressed: () =>
+                          _processOrangeMobileMoney(context, prixTotal),
+                      child: const Text(
+                        'Orange Money',
+                        style: TextStyle(fontWeight: FontWeight.bold),
+                      ),
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Colors.orange,
+                        foregroundColor: Colors.white,
+                        padding: const EdgeInsets.symmetric(
+                            vertical: 12, horizontal: 24),
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }
 
-  void _navigateToPaypalCheckout(BuildContext context) {
+  void _navigateToPaypalCheckout(
+      BuildContext context, double prixTotal, CartProvider cartProvider) {
     Navigator.of(context).push(MaterialPageRoute(
       builder: (BuildContext context) => PaypalCheckoutView(
         sandboxMode: true, // Test en mode Sandbox
-        clientId: "VOTRE_CLIENT_ID", // Remplacez par vos vraies clés
-        secretKey: "VOTRE_SECRET_KEY",
+        clientId: "AQwcWwzgBwqQxiS_Aq7TSkOE9_YvQJuW2hSMKvden3zjTRw5o50pb1sfH_Vga3G1ey63AaQ78qBo9HKi",
+        secretKey: "ED34Pz7DKRGU-Uc_p41q9dNoNuL-hXM2Qu6UhjiUfMuVnCq2yqreti8Sfx9lbO9W0bZzMmwwx8wkYIwD",
         transactions: [
           {
             "amount": {
-              "total": '20.00',
+              "total": prixTotal.toStringAsFixed(2),
               "currency": "USD",
               "details": {
-                "subtotal": '20.00',
+                "subtotal": prixTotal.toStringAsFixed(2),
                 "shipping": '0',
                 "shipping_discount": 0
               }
             },
-            "description": "Test de paiement simple",
+            "description": "Paiement de la commande",
             "item_list": {
-              "items": [
-                {
-                  "name": "Produit de Test",
-                  "quantity": 1,
-                  "price": '20.00',
+              "items": cartProvider.cartItems.map((item) {
+                return {
+                  "name": item.produit.nom,
+                  "quantity": item.quantite,
+                  "price": (item.prixTotal / item.quantite).toStringAsFixed(2),
                   "currency": "USD"
-                }
-              ]
-            }
+                };
+              }).toList()
+            },
           }
         ],
-        note: "Test de commande PayPal",
+        note: "Merci pour votre commande. Contactez-nous si besoin.",
         onSuccess: (Map params) async {
           log("Paiement réussi : $params");
           ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(content: Text("Paiement réussi ! Merci !")),
           );
+
+          // Videz le panier après un succès
+          cartProvider.viderPanier();
           Navigator.pop(context);
         },
         onError: (error) {
-          log("Erreur : $error");
+          log("Erreur de paiement : $error");
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(content: Text("Erreur de paiement : $error")),
           );
@@ -91,4 +170,29 @@ class PagePaiement extends StatelessWidget {
       ),
     ));
   }
+
+  void _processMTNMobileMoney(BuildContext context, double prixTotal) {
+  Navigator.push(
+    context,
+    MaterialPageRoute(
+      builder: (context) => PageSaisieNumero(
+        titre: "Paiement MTN Mobile Money",
+        montant: prixTotal,
+      ),
+    ),
+  );
+}
+
+void _processOrangeMobileMoney(BuildContext context, double prixTotal) {
+  Navigator.push(
+    context,
+    MaterialPageRoute(
+      builder: (context) => PageSaisieNumero(
+        titre: "Paiement Orange Money",
+        montant: prixTotal,
+      ),
+    ),
+  );
+}
+
 }

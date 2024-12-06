@@ -75,7 +75,6 @@ class Appbar extends StatelessWidget implements PreferredSizeWidget {
                   children: [
                     ThemeIcon(),
                     // Affichage de l'email si l'utilisateur est connecté
-<<<<<<< HEAD
                     user != null
                         ? Text(
                             user.email ?? "Email non disponible",
@@ -112,37 +111,6 @@ class Appbar extends StatelessWidget implements PreferredSizeWidget {
                               ),
                             ],
                           ),
-=======
-
-                    PopupMenuButton<String>(
-                      tooltip: user != null ? user.email : "Se connecter",
-                      position: PopupMenuPosition.under,
-                      icon: Icon(Icons.person,
-                          color: user != null ? Couleur.jaune : Colors.white),
-                      onSelected: (value) {
-                        if (value == 'logout') {
-                          FirebaseAuth.instance.signOut();
-                          context.push('/login');
-                        } else if (value == 'profile') {
-                          context.push('/profile');
-                        }
-                      },
-                      itemBuilder: (BuildContext context) => [
-                        PopupMenuItem<String>(
-                          value: 'profile',
-                          child: Text('Mes informations'),
-                        ),
-                        PopupMenuItem<String>(
-                          value: 'logout',
-                          child: Text('Se déconnecter'),
-                        ),
-                        PopupMenuItem<String>(
-                          value: 'login',
-                          child: Text('Se connecter'),
-                        ),
-                      ],
-                    ),
->>>>>>> 8ddb00c331d3544ce92c1bc76ea901b9083fb344
                     BouttonPanier(),
                   ],
                 ),
