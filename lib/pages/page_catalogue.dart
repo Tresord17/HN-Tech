@@ -56,11 +56,10 @@ class CategorieArticles extends StatelessWidget {
             alignment: Alignment.center,
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
             decoration: BoxDecoration(
-              gradient: Couleur.bleuDegrade,
-              borderRadius: BorderRadius.circular(5),
-            ),
-            child: TextButton(
-              onPressed: () {
+                border: Border.symmetric(
+                    horizontal: BorderSide(color: Couleur.bleu))),
+            child: InkWell(
+              onTap: () {
                 context.push(
                   '/categorie/${categories[indice].nom.toLowerCase().replaceAll(" ", "_")}',
                   extra: categories[indice],
@@ -69,7 +68,7 @@ class CategorieArticles extends StatelessWidget {
               child: Text(
                 categoriesAccueil[indice].nom,
                 textAlign: TextAlign.center,
-                style: Texte.titre(context).copyWith(color: Colors.white),
+                style: Texte.titre(context),
                 overflow: TextOverflow.ellipsis,
               ),
             ),
@@ -78,7 +77,7 @@ class CategorieArticles extends StatelessWidget {
           Container(
             constraints: BoxConstraints(
                 maxHeight:
-                    360), // Ajuster la hauteur pour un espace de scroll suffisant
+                    400), // Ajuster la hauteur pour un espace de scroll suffisant
             child: ListeArticle(liste: produitsCategorie),
           ),
         ],

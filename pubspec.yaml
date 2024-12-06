@@ -61,7 +61,7 @@ dependencies:
   http: ^1.2.2
   http_auth: ^1.0.4
   webview_flutter: ^4.10.0
-  
+  animated_text_kit: ^4.2.0
   
   
   
@@ -98,6 +98,7 @@ flutter:
     - assets/images/accessoires/
     - assets/images/ordinateurs/
     - assets/images/stockage/
+    - assets/images/gaming/
     - assets/images/reseaux/
     
 
