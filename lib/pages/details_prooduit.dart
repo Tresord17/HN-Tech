@@ -23,6 +23,7 @@ class PageDetailsProduit extends StatelessWidget {
         produits.where((p) => p.id != produit.id).toList();
 
     return MaPage(
+      margeHorizontal: true,
       child: Column(
         children: [
           largeurEcran > 700

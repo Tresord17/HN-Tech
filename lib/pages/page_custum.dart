@@ -8,12 +8,14 @@ class MaPage extends StatelessWidget {
     super.key,
     required this.child,
     this.avecPiedPage = true,
-    this.avecMarge = true,
+    this.margeHorizontal = true,
+    this.margeVertical = true,
     this.avecAppbar = true,
   });
 
   final ScrollController _scrollController = ScrollController();
-  final bool avecMarge;
+  final bool margeHorizontal;
+  final bool margeVertical;
   final bool avecAppbar;
   final bool avecPiedPage;
   final Widget child;
@@ -43,12 +45,10 @@ class MaPage extends StatelessWidget {
             child: Column(
               children: [
                 Container(
-                  margin: avecMarge
-                      ? EdgeInsets.symmetric(
-                          vertical: 0.015 * hauteurEcran,
-                          horizontal: 0.025 * largeurEcran,
-                        )
-                      : EdgeInsets.zero,
+                  margin: EdgeInsets.symmetric(
+                    vertical: margeVertical ? 0.015 * hauteurEcran : 0,
+                    horizontal: margeHorizontal ? 0.025 * largeurEcran : 0,
+                  ),
                   child: child,
                 ),
                 if (avecPiedPage)

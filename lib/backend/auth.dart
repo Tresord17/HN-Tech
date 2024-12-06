@@ -48,7 +48,10 @@ class AuthService {
       UserCredential userCredential = await FirebaseAuth.instance
           .createUserWithEmailAndPassword(email: emailID, password: password);
 
-      await FirebaseFirestore.instance.collection('users').doc(userCredential.user!.uid).set({
+      await FirebaseFirestore.instance
+          .collection('users')
+          .doc(userCredential.user!.uid)
+          .set({
         'email': emailID,
         'role': role,
         'createdAt': DateTime.now(),
@@ -77,26 +80,26 @@ class AuthService {
     }
   }
 
- Future<User?> signInWithGoogle() async {
-  final googleProvider = GoogleAuthProvider();
-  
-  try {
-    // Utiliser signInWithPopup pour une authentification web
-    final UserCredential userCredential = await FirebaseAuth.instance.signInWithPopup(googleProvider);
-    
-    // Retourner l'utilisateur
-    return userCredential.user;
-  } on FirebaseAuthException catch (e) {
-    // Gestion plus spécifique des erreurs d'authentification
-    print('Erreur de connexion Google : ${e.message}');
-    return null;
-  } catch (e) {
-    // Gestion des autres types d'erreurs
-    print('Erreur inattendue lors de la connexion Google : $e');
-    return null;
+  Future<User?> signInWithGoogle() async {
+    final googleProvider = GoogleAuthProvider();
+
+    try {
+      // Utiliser signInWithPopup pour une authentification web
+      final UserCredential userCredential =
+          await FirebaseAuth.instance.signInWithPopup(googleProvider);
+
+      // Retourner l'utilisateur
+      return userCredential.user;
+    } on FirebaseAuthException catch (e) {
+      // Gestion plus spécifique des erreurs d'authentification
+      print('Erreur de connexion Google : ${e.message}');
+      return null;
+    } catch (e) {
+      // Gestion des autres types d'erreurs
+      print('Erreur inattendue lors de la connexion Google : $e');
+      return null;
+    }
   }
-}
-  
 
   /// Déconnexion Google
   Future<void> signOutFromGoogle() async {

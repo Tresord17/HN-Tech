@@ -61,6 +61,7 @@ dependencies:
   http: ^1.2.2
   http_auth: ^1.0.4
   webview_flutter: ^4.10.0
+  animated_text_kit: ^4.2.0
   flutter_paypal_payment: ^1.0.7
   intl_phone_field: ^3.2.0
   intl_phone_number_input: ^0.7.4
@@ -101,6 +102,7 @@ flutter:
     - assets/images/accessoires/
     - assets/images/ordinateurs/
     - assets/images/stockage/
+    - assets/images/gaming/
     - assets/images/reseaux/
     - assets/images/mtn_logo.png
     - assets/images/orange_logo.png

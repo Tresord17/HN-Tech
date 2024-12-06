@@ -14,7 +14,7 @@ class ShoppingCartPage extends StatelessWidget {
     final estVide = context.watch<CartProvider>().cartItems.isEmpty;
 
     return MaPage(
-      avecMarge: false,
+      margeHorizontal: false,
       child: Column(
         children: [
           const ShoppingCartHeader(),
