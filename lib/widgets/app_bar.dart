@@ -93,6 +93,10 @@ class Appbar extends StatelessWidget implements PreferredSizeWidget {
                               } else if (value == 'profile') {
                                 context.push('/profile');
                               }
+                              else if(value =='login'){
+                                context.push('/login');
+                              }
+
                             },
                             itemBuilder: (BuildContext context) => [
                               PopupMenuItem<String>(

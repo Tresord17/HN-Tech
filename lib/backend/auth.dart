@@ -77,42 +77,26 @@ class AuthService {
     }
   }
 
-  /// Connexion avec Google
-  Future<User?> signInWithGoogle() async {
-    try {
-      // Début du processus de connexion Google
-      final GoogleSignInAccount? googleUser = await _googleSignIn.signIn();
-      if (googleUser == null) {
-        throw 'Connexion Google annulée par l\'utilisateur';
-      }
-
-      // Obtention des informations d'identification
-      final GoogleSignInAuthentication googleAuth = await googleUser.authentication;
-      final OAuthCredential credential = GoogleAuthProvider.credential(
-        accessToken: googleAuth.accessToken,
-        idToken: googleAuth.idToken,
-      );
-
-      // Authentification avec Firebase
-      UserCredential userCredential = await _auth.signInWithCredential(credential);
-
-      // Vérification ou ajout des informations utilisateur dans Firestore
-      final userDoc = FirebaseFirestore.instance.collection('users').doc(userCredential.user!.uid);
-      if (!(await userDoc.get()).exists) {
-        await userDoc.set({
-          'email': userCredential.user!.email,
-          'role': 'user', // Défaut : utilisateur
-          'createdAt': DateTime.now(),
-        });
-      }
-
-      debugPrint("Connexion avec Google réussie !");
-      return userCredential.user;
-    } catch (e) {
-      debugPrint('Erreur lors de la connexion avec Google : $e');
-      throw 'Une erreur s\'est produite : $e';
-    }
+ Future<User?> signInWithGoogle() async {
+  final googleProvider = GoogleAuthProvider();
+  
+  try {
+    // Utiliser signInWithPopup pour une authentification web
+    final UserCredential userCredential = await FirebaseAuth.instance.signInWithPopup(googleProvider);
+    
+    // Retourner l'utilisateur
+    return userCredential.user;
+  } on FirebaseAuthException catch (e) {
+    // Gestion plus spécifique des erreurs d'authentification
+    print('Erreur de connexion Google : ${e.message}');
+    return null;
+  } catch (e) {
+    // Gestion des autres types d'erreurs
+    print('Erreur inattendue lors de la connexion Google : $e');
+    return null;
   }
+}
+  
 
   /// Déconnexion Google
   Future<void> signOutFromGoogle() async {

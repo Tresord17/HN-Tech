@@ -61,6 +61,7 @@ dependencies:
   http: ^1.2.2
   http_auth: ^1.0.4
   webview_flutter: ^4.10.0
+  flutter_paypal_payment: ^1.0.7
   
   
   
