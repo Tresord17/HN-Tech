@@ -3,7 +3,7 @@ import 'package:hn_tech/widgets/style.dart';
 
 class Themes {
   static var themeClair = ThemeData(
-    scaffoldBackgroundColor: const Color.fromARGB(255, 236, 245, 255),
+    scaffoldBackgroundColor: const Color.fromARGB(255, 230, 230, 230),
     useMaterial3: true,
     fontFamily: "Roboto",
     brightness: Brightness.light,

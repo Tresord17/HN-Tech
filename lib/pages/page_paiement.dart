@@ -2,6 +2,7 @@ import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:flutter_paypal_payment/flutter_paypal_payment.dart';
 import 'package:hn_tech/pages/page_saisie_numero.dart';
+import 'package:hn_tech/widgets/style.dart';
 import 'package:provider/provider.dart';
 
 import 'package:hn_tech/provider/card_provider.dart';
@@ -44,8 +45,8 @@ class PagePaiement extends StatelessWidget {
           ),
           Padding(
             padding: const EdgeInsets.all(16.0),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 Text(
                   'Total : ${prixTotal.toStringAsFixed(2)} FCFA',
@@ -54,51 +55,56 @@ class PagePaiement extends StatelessWidget {
                     fontWeight: FontWeight.bold,
                   ),
                 ),
-                const SizedBox(height: 16),
-                // Bouton PayPal
-                ElevatedButton.icon(
-                  onPressed: () => _navigateToPaypalCheckout(
-                      context, prixTotal, cartProvider),
-                  label: const Text('Payer avec PayPal'),
-                  icon: const Icon(Icons.payment),
-                  style: ElevatedButton.styleFrom(
-                    foregroundColor: Colors.white,
-                    backgroundColor: Colors.blue[800],
-                  ),
-                ),
-                const SizedBox(height: 16),
-                // Boutons pour MTN Mobile Money et Orange Money
+                const SizedBox(width: 16),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceAround,
                   children: [
+                    // Bouton PayPal
+                    ElevatedButton.icon(
+                      onPressed: () => _navigateToPaypalCheckout(
+                          context, prixTotal, cartProvider),
+                      label: const Text('Payer avec PayPal'),
+                      icon: const Icon(Icons.payment),
+                      style: ElevatedButton.styleFrom(
+                        foregroundColor: Colors.white,
+                        backgroundColor: Colors.blue[800],
+                        padding: const EdgeInsets.symmetric(
+                            vertical: 16, horizontal: 24),
+                      ),
+                    ),
+                    const SizedBox(width: 16),
+
                     // Bouton MTN Mobile Money
                     ElevatedButton(
                       onPressed: () =>
                           _processMTNMobileMoney(context, prixTotal),
-                      child: const Text(
-                        'MTN Mobile Money',
-                        style: TextStyle(fontWeight: FontWeight.bold),
-                      ),
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.yellow[700],
+                        backgroundColor:
+                            const Color.fromARGB(255, 255, 204, 74),
                         foregroundColor: Colors.black,
                         padding: const EdgeInsets.symmetric(
-                            vertical: 12, horizontal: 24),
+                            vertical: 16, horizontal: 24),
+                      ),
+                      child: Text(
+                        'MTN Mobile Money',
+                        style: Texte.texteNormal(context),
                       ),
                     ),
+                    const SizedBox(width: 16),
+
                     // Bouton Orange Mobile Money
                     ElevatedButton(
                       onPressed: () =>
                           _processOrangeMobileMoney(context, prixTotal),
-                      child: const Text(
-                        'Orange Money',
-                        style: TextStyle(fontWeight: FontWeight.bold),
-                      ),
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.orange,
+                        backgroundColor: const Color.fromARGB(255, 255, 115, 0),
                         foregroundColor: Colors.white,
                         padding: const EdgeInsets.symmetric(
-                            vertical: 12, horizontal: 24),
+                            vertical: 16, horizontal: 24),
+                      ),
+                      child: Text(
+                        'Orange Money',
+                        style: Texte.texteNormal(context),
                       ),
                     ),
                   ],
@@ -116,8 +122,10 @@ class PagePaiement extends StatelessWidget {
     Navigator.of(context).push(MaterialPageRoute(
       builder: (BuildContext context) => PaypalCheckoutView(
         sandboxMode: true, // Test en mode Sandbox
-        clientId: "AQwcWwzgBwqQxiS_Aq7TSkOE9_YvQJuW2hSMKvden3zjTRw5o50pb1sfH_Vga3G1ey63AaQ78qBo9HKi",
-        secretKey: "ED34Pz7DKRGU-Uc_p41q9dNoNuL-hXM2Qu6UhjiUfMuVnCq2yqreti8Sfx9lbO9W0bZzMmwwx8wkYIwD",
+        clientId:
+            "AQwcWwzgBwqQxiS_Aq7TSkOE9_YvQJuW2hSMKvden3zjTRw5o50pb1sfH_Vga3G1ey63AaQ78qBo9HKi",
+        secretKey:
+            "ED34Pz7DKRGU-Uc_p41q9dNoNuL-hXM2Qu6UhjiUfMuVnCq2yqreti8Sfx9lbO9W0bZzMmwwx8wkYIwD",
         transactions: [
           {
             "amount": {
@@ -172,27 +180,26 @@ class PagePaiement extends StatelessWidget {
   }
 
   void _processMTNMobileMoney(BuildContext context, double prixTotal) {
-  Navigator.push(
-    context,
-    MaterialPageRoute(
-      builder: (context) => PageSaisieNumero(
-        titre: "Paiement MTN Mobile Money",
-        montant: prixTotal,
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => PageSaisieNumero(
+          titre: "Paiement MTN Mobile Money",
+          montant: prixTotal,
+        ),
       ),
-    ),
-  );
-}
+    );
+  }
 
-void _processOrangeMobileMoney(BuildContext context, double prixTotal) {
-  Navigator.push(
-    context,
-    MaterialPageRoute(
-      builder: (context) => PageSaisieNumero(
-        titre: "Paiement Orange Money",
-        montant: prixTotal,
+  void _processOrangeMobileMoney(BuildContext context, double prixTotal) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => PageSaisieNumero(
+          titre: "Paiement Orange Money",
+          montant: prixTotal,
+        ),
       ),
-    ),
-  );
-}
-
+    );
+  }
 }
