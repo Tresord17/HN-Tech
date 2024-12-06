@@ -25,6 +25,7 @@ class _PageSaisieNumeroState extends State<PageSaisieNumero> {
   Future<void> _processPayment(BuildContext context) async {
   // Afficher un indicateur de chargement
   showDialog(
+    
     context: context,
     barrierDismissible: false,
     builder: (context) => const Center(child: CircularProgressIndicator()),
