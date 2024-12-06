@@ -1,13 +1,13 @@
-// ignore_for_file: use_build_context_synchronously
-
+import 'dart:developer';
 import 'package:flutter/material.dart';
+import 'package:flutter_paypal_payment/flutter_paypal_payment.dart';
+import 'package:hn_tech/pages/page_saisie_numero.dart';
 import 'package:provider/provider.dart';
+
 import 'package:hn_tech/provider/card_provider.dart';
-import 'package:hn_tech/backend/paypalService.dart';
-import 'package:url_launcher/url_launcher.dart'; // Assurez-vous que le chemin est correct.
 
 class PagePaiement extends StatelessWidget {
-  const PagePaiement({super.key});
+  const PagePaiement({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -55,27 +55,53 @@ class PagePaiement extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 16),
-                const Text(
-                  'Choisissez votre méthode de paiement :',
-                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
-                ),
-                const SizedBox(height: 8),
+                // Bouton PayPal
                 ElevatedButton.icon(
-                  onPressed: () {
-                    _initiatePaypalPayment(context, prixTotal, cartProvider);
-                  },
-                  
+                  onPressed: () => _navigateToPaypalCheckout(
+                      context, prixTotal, cartProvider),
                   label: const Text('Payer avec PayPal'),
+                  icon: const Icon(Icons.payment),
                   style: ElevatedButton.styleFrom(
-                    foregroundColor: Colors.white, backgroundColor: Colors.blue[800],
+                    foregroundColor: Colors.white,
+                    backgroundColor: Colors.blue[800],
                   ),
                 ),
-                const SizedBox(height: 8),
-                ElevatedButton(
-                  onPressed: () {
-                    _initiatePayment(context, prixTotal, cartProvider);
-                  },
-                  child: const Text('Payer par une autre méthode'),
+                const SizedBox(height: 16),
+                // Boutons pour MTN Mobile Money et Orange Money
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceAround,
+                  children: [
+                    // Bouton MTN Mobile Money
+                    ElevatedButton(
+                      onPressed: () =>
+                          _processMTNMobileMoney(context, prixTotal),
+                      child: const Text(
+                        'MTN Mobile Money',
+                        style: TextStyle(fontWeight: FontWeight.bold),
+                      ),
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Colors.yellow[700],
+                        foregroundColor: Colors.black,
+                        padding: const EdgeInsets.symmetric(
+                            vertical: 12, horizontal: 24),
+                      ),
+                    ),
+                    // Bouton Orange Mobile Money
+                    ElevatedButton(
+                      onPressed: () =>
+                          _processOrangeMobileMoney(context, prixTotal),
+                      child: const Text(
+                        'Orange Money',
+                        style: TextStyle(fontWeight: FontWeight.bold),
+                      ),
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Colors.orange,
+                        foregroundColor: Colors.white,
+                        padding: const EdgeInsets.symmetric(
+                            vertical: 12, horizontal: 24),
+                      ),
+                    ),
+                  ],
                 ),
               ],
             ),
@@ -85,80 +111,88 @@ class PagePaiement extends StatelessWidget {
     );
   }
 
-  void _initiatePayment(BuildContext context, double prixTotal,
-      CartProvider cartProvider) async {
-    try {
-      final result = await Future.delayed(
-          const Duration(seconds: 2), () => 'Paiement validé');
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(result)),
-      );
-
-      cartProvider.viderPanier();
-    } catch (e) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Erreur lors du paiement : $e')),
-      );
-    }
-  }
-
-  void _initiatePaypalPayment(BuildContext context, double prixTotal,
-      CartProvider cartProvider) async {
-    final paypalServices = PaypalServices();
-
-    try {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Connexion à PayPal...')),
-      );
-
-      // Obtenez l'access token depuis PayPal
-      final accessToken = await paypalServices.getAccessToken();
-
-      if (accessToken == null) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Erreur lors de l\'authentification PayPal.')),
-        );
-        return;
-      }
-
-      // Créez une requête de paiement
-      final paymentResponse = await paypalServices.createPaypalPayment({
-        "intent": "sale",
-        "payer": {"payment_method": "paypal"},
-        "transactions": [
+  void _navigateToPaypalCheckout(
+      BuildContext context, double prixTotal, CartProvider cartProvider) {
+    Navigator.of(context).push(MaterialPageRoute(
+      builder: (BuildContext context) => PaypalCheckoutView(
+        sandboxMode: true, // Test en mode Sandbox
+        clientId: "AQwcWwzgBwqQxiS_Aq7TSkOE9_YvQJuW2hSMKvden3zjTRw5o50pb1sfH_Vga3G1ey63AaQ78qBo9HKi",
+        secretKey: "ED34Pz7DKRGU-Uc_p41q9dNoNuL-hXM2Qu6UhjiUfMuVnCq2yqreti8Sfx9lbO9W0bZzMmwwx8wkYIwD",
+        transactions: [
           {
             "amount": {
               "total": prixTotal.toStringAsFixed(2),
               "currency": "USD",
+              "details": {
+                "subtotal": prixTotal.toStringAsFixed(2),
+                "shipping": '0',
+                "shipping_discount": 0
+              }
             },
-            "description": "Paiement de la commande"
+            "description": "Paiement de la commande",
+            "item_list": {
+              "items": cartProvider.cartItems.map((item) {
+                return {
+                  "name": item.produit.nom,
+                  "quantity": item.quantite,
+                  "price": (item.prixTotal / item.quantite).toStringAsFixed(2),
+                  "currency": "USD"
+                };
+              }).toList()
+            },
           }
         ],
-        "redirect_urls": {
-          "return_url": "https://example.com/return", // Mettez votre URL de retour
-          "cancel_url": "https://example.com/cancel", // Mettez votre URL d'annulation
-        }
-      }, accessToken);
-
-      if (paymentResponse != null) {
-        final approvalUrl = paymentResponse['approvalUrl'];
-        if (approvalUrl != null && approvalUrl.isNotEmpty) {
-          // Redirection vers l'URL d'approbation de PayPal
+        note: "Merci pour votre commande. Contactez-nous si besoin.",
+        onSuccess: (Map params) async {
+          log("Paiement réussi : $params");
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Redirection vers PayPal...')),
+            const SnackBar(content: Text("Paiement réussi ! Merci !")),
           );
-          // Utilisez un package comme `url_launcher` pour ouvrir l'URL
-           await launchUrl(Uri.parse(approvalUrl));
-        }
-      } else {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Erreur lors de la création du paiement PayPal.')),
-        );
-      }
-    } catch (e) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Erreur lors du paiement PayPal : $e')),
-      );
-    }
+
+          // Videz le panier après un succès
+          cartProvider.viderPanier();
+          Navigator.pop(context);
+        },
+        onError: (error) {
+          log("Erreur de paiement : $error");
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text("Erreur de paiement : $error")),
+          );
+          Navigator.pop(context);
+        },
+        onCancel: () {
+          log("Paiement annulé");
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(content: Text("Paiement annulé.")),
+          );
+          Navigator.pop(context);
+        },
+      ),
+    ));
   }
+
+  void _processMTNMobileMoney(BuildContext context, double prixTotal) {
+  Navigator.push(
+    context,
+    MaterialPageRoute(
+      builder: (context) => PageSaisieNumero(
+        titre: "Paiement MTN Mobile Money",
+        montant: prixTotal,
+      ),
+    ),
+  );
+}
+
+void _processOrangeMobileMoney(BuildContext context, double prixTotal) {
+  Navigator.push(
+    context,
+    MaterialPageRoute(
+      builder: (context) => PageSaisieNumero(
+        titre: "Paiement Orange Money",
+        montant: prixTotal,
+      ),
+    ),
+  );
+}
+
 }

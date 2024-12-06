@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:firebase_auth/firebase_auth.dart'; // Firebase Auth
 import 'package:hn_tech/contenu/classes_elements.dart';
+import 'package:hn_tech/pages/cancel.dart';
 import 'package:hn_tech/pages/details_prooduit.dart';
 import 'package:hn_tech/pages/page_accueil.dart';
 import 'package:hn_tech/pages/page_apropos.dart';
@@ -15,6 +16,7 @@ import 'package:hn_tech/pages/page_profile.dart';
 import 'package:hn_tech/pages/page_recherche.dart';
 import 'package:hn_tech/pages/page_panier.dart';
 import 'package:hn_tech/pages/page_vendeur.dart';
+import 'package:hn_tech/pages/return.dart';
 
 final GoRouter appRouter = GoRouter(
   initialLocation: '/', // Définir la page d'accueil comme route initiale
@@ -104,6 +106,20 @@ final GoRouter appRouter = GoRouter(
     GoRoute(
       path: '/paiement',
       builder: (context, state) => const PagePaiement(),
+    ),
+    GoRoute(
+      path: '/return',
+      builder: (context, state) {
+        final paymentId = state.uri.queryParameters['paymentId'];
+        final payerId = state.uri.queryParameters['PayerID'];
+        return ReturnPage(paymentId: paymentId, payerId: payerId);
+      },
+    ),
+
+    // Route pour la page Cancel
+    GoRoute(
+      path: '/cancel',
+      builder: (context, state) => const CancelPage(),
     ),
   ],
   redirect: (context, state) {

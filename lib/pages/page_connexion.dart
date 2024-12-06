@@ -209,17 +209,14 @@ class _LoginPageState extends State<LoginPage> {
             .doc(user.uid)
             .get();
 
-        String userRole = userDoc.get('role');
+        // String userRole = userDoc.get('role');
 
         // Fermer le spinner avant la navigation
         _hideLoadingDialog();
 
         // Redirection selon le rôle
-        if (userRole == 'vendor') {
-          context.push('/vendeur');
-        } else {
+       
           context.push('/');
-        }
       } else {
         _hideLoadingDialog();
         _showError('Connexion Google échouée.');

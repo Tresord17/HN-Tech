@@ -75,35 +75,42 @@ class Appbar extends StatelessWidget implements PreferredSizeWidget {
                   children: [
                     ThemeIcon(),
                     // Affichage de l'email si l'utilisateur est connecté
+                    user != null
+                        ? Text(
+                            user.email ?? "Email non disponible",
+                            style: TextStyle(
+                                color: Colors.white, fontSize: 16),
+                          )
+                        : PopupMenuButton<String>(
+                            position: PopupMenuPosition.under,
+                            icon: Icon(Icons.person),
+                            onSelected: (value) {
+                              if (value == 'logout') {
+                                FirebaseAuth.instance.signOut();
+                                context.push('/login');
+                              } else if (value == 'profile') {
+                                context.push('/profile');
+                              }
+                              else if(value =='login'){
+                                context.push('/login');
+                              }
 
-                    PopupMenuButton<String>(
-                      tooltip: user != null ? user.email : "Se connecter",
-                      position: PopupMenuPosition.under,
-                      icon: Icon(Icons.person,
-                          color: user != null ? Couleur.jaune : Colors.white),
-                      onSelected: (value) {
-                        if (value == 'logout') {
-                          FirebaseAuth.instance.signOut();
-                          context.push('/login');
-                        } else if (value == 'profile') {
-                          context.push('/profile');
-                        }
-                      },
-                      itemBuilder: (BuildContext context) => [
-                        PopupMenuItem<String>(
-                          value: 'profile',
-                          child: Text('Mes informations'),
-                        ),
-                        PopupMenuItem<String>(
-                          value: 'logout',
-                          child: Text('Se déconnecter'),
-                        ),
-                        PopupMenuItem<String>(
-                          value: 'login',
-                          child: Text('Se connecter'),
-                        ),
-                      ],
-                    ),
+                            },
+                            itemBuilder: (BuildContext context) => [
+                              PopupMenuItem<String>(
+                                value: 'profile',
+                                child: Text('Mes informations'),
+                              ),
+                              PopupMenuItem<String>(
+                                value: 'logout',
+                                child: Text('Se déconnecter'),
+                              ),
+                              PopupMenuItem<String>(
+                                value: 'login',
+                                child: Text('Se connecter'),
+                              ),
+                            ],
+                          ),
                     BouttonPanier(),
                   ],
                 ),
