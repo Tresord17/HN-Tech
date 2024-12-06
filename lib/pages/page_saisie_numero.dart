@@ -9,10 +9,10 @@ class PageSaisieNumero extends StatefulWidget {
   final double montant;
 
   const PageSaisieNumero({
-    Key? key,
+    super.key,
     required this.titre,
     required this.montant,
-  }) : super(key: key);
+  });
 
   @override
   _PageSaisieNumeroState createState() => _PageSaisieNumeroState();

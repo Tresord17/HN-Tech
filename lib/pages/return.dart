@@ -4,7 +4,7 @@ class ReturnPage extends StatelessWidget {
   final String? paymentId;
   final String? payerId;
 
-  const ReturnPage({Key? key, this.paymentId, this.payerId}) : super(key: key);
+  const ReturnPage({super.key, this.paymentId, this.payerId});
 
   @override
   Widget build(BuildContext context) {

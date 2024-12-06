@@ -7,7 +7,7 @@ import 'package:provider/provider.dart';
 import 'package:hn_tech/provider/card_provider.dart';
 
 class PagePaiement extends StatelessWidget {
-  const PagePaiement({Key? key}) : super(key: key);
+  const PagePaiement({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -75,30 +75,30 @@ class PagePaiement extends StatelessWidget {
                     ElevatedButton(
                       onPressed: () =>
                           _processMTNMobileMoney(context, prixTotal),
-                      child: const Text(
-                        'MTN Mobile Money',
-                        style: TextStyle(fontWeight: FontWeight.bold),
-                      ),
                       style: ElevatedButton.styleFrom(
                         backgroundColor: Colors.yellow[700],
                         foregroundColor: Colors.black,
                         padding: const EdgeInsets.symmetric(
                             vertical: 12, horizontal: 24),
                       ),
+                      child: const Text(
+                        'MTN Mobile Money',
+                        style: TextStyle(fontWeight: FontWeight.bold),
+                      ),
                     ),
                     // Bouton Orange Mobile Money
                     ElevatedButton(
                       onPressed: () =>
                           _processOrangeMobileMoney(context, prixTotal),
-                      child: const Text(
-                        'Orange Money',
-                        style: TextStyle(fontWeight: FontWeight.bold),
-                      ),
                       style: ElevatedButton.styleFrom(
                         backgroundColor: Colors.orange,
                         foregroundColor: Colors.white,
                         padding: const EdgeInsets.symmetric(
                             vertical: 12, horizontal: 24),
+                      ),
+                      child: const Text(
+                        'Orange Money',
+                        style: TextStyle(fontWeight: FontWeight.bold),
                       ),
                     ),
                   ],
