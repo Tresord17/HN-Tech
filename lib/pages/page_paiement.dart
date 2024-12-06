@@ -1,9 +1,22 @@
+<<<<<<< HEAD
 import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:flutter_paypal_payment/flutter_paypal_payment.dart';
 
 class PagePaiementTest extends StatelessWidget {
   const PagePaiementTest({Key? key}) : super(key: key);
+=======
+// ignore_for_file: use_build_context_synchronously
+
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:hn_tech/provider/card_provider.dart';
+import 'package:hn_tech/backend/paypalService.dart';
+import 'package:url_launcher/url_launcher.dart'; // Assurez-vous que le chemin est correct.
+
+class PagePaiement extends StatelessWidget {
+  const PagePaiement({super.key});
+>>>>>>> 8ddb00c331d3544ce92c1bc76ea901b9083fb344
 
   @override
   Widget build(BuildContext context) {

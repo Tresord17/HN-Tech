@@ -46,8 +46,7 @@ class ShoppingCardBody extends StatelessWidget {
                         children: [
                           Text(
                             item.produit.nom,
-                            style: Texte.sousTitre
-                                .copyWith(fontSize: 14 + largeurEcran * 0.004),
+                            style: Texte.sousTitre(context),
                             overflow: TextOverflow.ellipsis,
                           ),
                           const SizedBox(height: 8),
@@ -68,8 +67,7 @@ class ShoppingCardBody extends StatelessWidget {
                                       vertical: 8, horizontal: 16),
                                   child: Text(
                                     "${item.quantite}",
-                                    style: Texte.sousTitre.copyWith(
-                                      fontSize: 12 + largeurEcran * 0.004,
+                                    style: Texte.sousTitre(context).copyWith(
                                       color: Couleur.rouge,
                                     ),
                                   ),
@@ -92,8 +90,7 @@ class ShoppingCardBody extends StatelessWidget {
                           const SizedBox(height: 8),
                           RichText(
                             text: TextSpan(
-                              style: Texte.sousTitre.copyWith(
-                                  fontSize: 14 + largeurEcran * 0.004),
+                              style: Texte.sousTitre(context),
                               children: [
                                 TextSpan(
                                     text:
@@ -108,7 +105,7 @@ class ShoppingCardBody extends StatelessWidget {
                                 TextSpan(
                                   text:
                                       "${formatPrix.format(item.prixTotal)} FCFA",
-                                  style: Texte.sousTitre.copyWith(
+                                  style: Texte.sousTitre(context).copyWith(
                                       fontWeight: FontWeight.bold,
                                       fontSize: 16 + largeurEcran * 0.004,
                                       color: Couleur.bleuClair),
@@ -142,7 +139,7 @@ class ShoppingCardBody extends StatelessWidget {
                 child: Text(
                   textAlign: TextAlign.center,
                   "Total  ${formatPrix.format(panier.prixTotal)} FCFA",
-                  style: Texte.prix.copyWith(
+                  style: Texte.prix(context).copyWith(
                     fontSize: 14 + largeurEcran * 0.006,
                   ),
                 ),
@@ -165,7 +162,7 @@ class ShoppingCardBody extends StatelessWidget {
                 },
                 child: Text(
                   "Passer au paiement",
-                  style: Texte.sousTitre.copyWith(color: Colors.white),
+                  style: Texte.sousTitre(context).copyWith(color: Colors.white),
                   textAlign: TextAlign.center,
                 ),
               ),

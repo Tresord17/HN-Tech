@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:hn_tech/contenu/classes_elements.dart';
 import 'package:hn_tech/contenu/mes_articles.dart';
 import 'package:hn_tech/contenu/mes_categories.dart';
 import 'package:hn_tech/widgets/liste_articles.dart';
 import 'package:hn_tech/pages/page_custum.dart';
+import 'package:hn_tech/widgets/liste_categories.dart';
 import 'package:hn_tech/widgets/style.dart';
 
 class PageCatalogue extends StatelessWidget {
@@ -11,26 +13,17 @@ class PageCatalogue extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final double largeurEcran = MediaQuery.of(context).size.width;
     return MaPage(
       child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            "Notre catalogue chez HN Tech par categorie",
-            style:
-                Texte.sousTitre.copyWith(fontSize: (12 + largeurEcran * 0.01)),
-          ),
-          SizedBox(
-            height: 20,
-          ),
-          Container(
-            padding: EdgeInsets.only(top: 2),
-            height: 512,
-            child: ListView.builder(
-              itemCount: categories.length,
-              itemBuilder: (BuildContext context, int indice) {
-                return CategorieArticles(indice: indice);
-              },
+          const SizedBox(height: 20),
+          const ListeCategories(),
+          const SizedBox(height: 20),
+          Column(
+            children: List.generate(
+              categories.length,
+              (indice) => CategorieArticles(indice: indice),
             ),
           ),
         ],
@@ -45,38 +38,51 @@ class CategorieArticles extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    List<Categories> categoriesAcceuil = categories;
+    List<Categories> categoriesAccueil = categories;
     List<Produits> produitsCategorie = produits
-        .where((produits) => produits.categorie == categoriesAcceuil[indice].id)
+        .where((produit) => produit.categorie == categoriesAccueil[indice].id)
         .toList();
     if (produitsCategorie.length > 5) {
-      produitsCategorie.length = 5;
+      produitsCategorie =
+          produitsCategorie.sublist(0, 5); // Limiter à 5 produits
     }
-    // final double largeurEcran = MediaQuery.of(context).size.width;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Container(
+
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 16.0),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
             alignment: Alignment.center,
-            padding: EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
             decoration: BoxDecoration(
-                gradient: Couleur.bleuDegrade,
-                borderRadius: BorderRadius.circular(5)),
+              gradient: Couleur.bleuDegrade,
+              borderRadius: BorderRadius.circular(5),
+            ),
             child: TextButton(
-              onPressed: () {},
+              onPressed: () {
+                context.push(
+                  '/categorie/${categories[indice].nom.toLowerCase().replaceAll(" ", "_")}',
+                  extra: categories[indice],
+                );
+              },
               child: Text(
-                categoriesAcceuil[indice].nom,
+                categoriesAccueil[indice].nom,
                 textAlign: TextAlign.center,
-                style: Texte.texteBlanc.copyWith(fontSize: 20),
+                style: Texte.titre(context).copyWith(color: Colors.white),
                 overflow: TextOverflow.ellipsis,
               ),
-            )),
-        Container(
-          margin: EdgeInsets.symmetric(horizontal: 2),
-          height: 512,
-          child: ListeArticle(liste: produitsCategorie),
-        )
-      ],
+            ),
+          ),
+          const SizedBox(height: 16),
+          Container(
+            constraints: BoxConstraints(
+                maxHeight:
+                    360), // Ajuster la hauteur pour un espace de scroll suffisant
+            child: ListeArticle(liste: produitsCategorie),
+          ),
+        ],
+      ),
     );
   }
 }

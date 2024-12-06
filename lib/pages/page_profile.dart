@@ -15,7 +15,8 @@ class _ProfilePageState extends State<ProfilePage> {
   // Récupérer l'utilisateur actuellement connecté
   final FirebaseAuth _auth = FirebaseAuth.instance;
   User? _user;
-  Map<String, dynamic>? _userInfo; // Pour stocker les informations de l'utilisateur depuis Firestore
+  Map<String, dynamic>?
+      _userInfo; // Pour stocker les informations de l'utilisateur depuis Firestore
 
   @override
   void initState() {
@@ -53,9 +54,9 @@ class _ProfilePageState extends State<ProfilePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text(
+        title: Text(
           "Mes informations",
-          style: Texte.entete,
+          style: Texte.titre(context),
         ),
         backgroundColor: Couleur.bleu,
         actions: [
@@ -70,19 +71,16 @@ class _ProfilePageState extends State<ProfilePage> {
         ],
       ),
       body: _user == null || _userInfo == null
-          ? const Center(child: CircularProgressIndicator()) // Afficher un indicateur de chargement si l'utilisateur ou les infos sont null
+          ? const Center(
+              child:
+                  CircularProgressIndicator()) // Afficher un indicateur de chargement si l'utilisateur ou les infos sont null
           : Padding(
               padding: const EdgeInsets.all(16.0),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text(
-                    'Informations personnelles',
-                    style: TextStyle(
-                      fontSize: 24,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
+                  Text('Informations personnelles',
+                      style: Texte.titre(context)),
                   // const SizedBox(height: 16),
                   // Text(
                   //   'Nom : ${_userInfo?['displayName'] ?? "Non disponible"}', // Utilisation des données Firestore

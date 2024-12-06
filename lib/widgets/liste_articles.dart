@@ -5,7 +5,7 @@ import 'package:hn_tech/widgets/reduction.dart';
 import 'package:hn_tech/widgets/style.dart';
 import 'package:intl/intl.dart';
 
-class ListeArticle extends StatelessWidget {
+class ListeArticle extends StatefulWidget {
   const ListeArticle({
     super.key,
     required this.liste,
@@ -13,69 +13,110 @@ class ListeArticle extends StatelessWidget {
   final List<Produits> liste;
 
   @override
+  State<ListeArticle> createState() => _ListeArticleState();
+}
+
+class _ListeArticleState extends State<ListeArticle> {
+  final List<bool> _hovering = [];
+
+  @override
+  void initState() {
+    super.initState();
+    // Initialiser les états de hovering pour tous les articles
+    _hovering.addAll(List<bool>.filled(widget.liste.length, false));
+  }
+
+  @override
   Widget build(BuildContext context) {
     final formatPrix =
-        NumberFormat("#,##0", "fr_FR"); //Permet de formater le prix
+        NumberFormat("#,##0", "fr_FR"); // Permet de formater le prix
     double largeurEcran = MediaQuery.of(context).size.width;
+
     return GridView.builder(
-      gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
-          maxCrossAxisExtent: 300,
-          childAspectRatio: 0.8,
-          crossAxisSpacing: 4,
-          mainAxisSpacing: 16),
-      itemCount: liste.length,
+      gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+        maxCrossAxisExtent: 300,
+        childAspectRatio: 0.8,
+        crossAxisSpacing: 4,
+        mainAxisSpacing: 16,
+      ),
+      itemCount: widget.liste.length,
       itemBuilder: (context, index) {
-        return Card(
-          child: InkWell(
-            onTap: () {
-              //Accede au produit correspondant
-              context.push(
-                  '/catalogue/${liste[index].nom.replaceAll(" ", "_").toLowerCase()}',
-                  extra: liste[index]);
-            },
-            child: AnimatedContainer(
-              duration: Duration(milliseconds: 500),
-              curve: Curves.easeInOutQuart,
-              padding: EdgeInsets.only(left: 16, right: 8, bottom: 16),
-              child:
-                  Column(mainAxisAlignment: MainAxisAlignment.start, children: [
-                SizedBox(
-                  height: 20 + largeurEcran * 0.14,
-                  child: Image.asset(
-                    //Image de l'article
-                    liste[index].images[0],
+        return MouseRegion(
+          onEnter: (_) {
+            setState(() {
+              _hovering[index] = true;
+            });
+          },
+          onExit: (_) {
+            setState(() {
+              _hovering[index] = false;
+            });
+          },
+          child: AnimatedScale(
+            scale: _hovering[index] ? 1.1 : 1.0, // Zoom de la Card entière
+            duration: const Duration(milliseconds: 200),
+            child: Card(
+              elevation: 3,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(8),
+              ),
+              child: InkWell(
+                onTap: () {
+                  // Accède au produit correspondant
+                  context.push(
+                    '/catalogue/${widget.liste[index].nom.replaceAll(" ", "_").toLowerCase()}',
+                    extra: widget.liste[index],
+                  );
+                },
+                child: Container(
+                  padding:
+                      const EdgeInsets.only(left: 16, right: 8, bottom: 16),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    children: [
+                      SizedBox(
+                        height: 24 + largeurEcran * 0.13,
+                        child: Image.asset(
+                          // Image de l'article
+                          widget.liste[index].images[0],
+                          fit: BoxFit.contain,
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      Column(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            // Nom de l'article
+                            widget.liste[index].nom,
+                            style: Texte.titre(context),
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                          const SizedBox(height: 8),
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                "${formatPrix.format(widget.liste[index].prix)} FCFA",
+                                style: Texte.prix(context).copyWith(
+                                  fontSize: 12 + largeurEcran * 0.0064,
+                                ),
+                              ),
+                              // Affichage de la réduction
+                              if (widget.liste[index].prix <
+                                  widget.liste[index].prixBase)
+                                Reduction(produit: widget.liste[index])
+                              else
+                                const SizedBox(),
+                            ],
+                          ),
+                        ],
+                      ),
+                    ],
                   ),
                 ),
-                Column(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      //Nom de l'article
-                      liste[index].nom,
-                      style: Texte.sousTitre.copyWith(
-                        fontSize: 12 + largeurEcran * 0.006,
-                      ),
-                    ),
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          "${formatPrix.format(liste[index].prix)} FCFA",
-                          style: Texte.prix.copyWith(
-                            fontSize: 12 + largeurEcran * 0.0064,
-                          ),
-                        ),
-                        //Affichage de la reduction
-                        if (liste[index].prix < liste[index].prixBase)
-                          Reduction(produit: liste[index])
-                        else
-                          SizedBox(),
-                      ],
-                    ),
-                  ],
-                ),
-              ]),
+              ),
             ),
           ),
         );

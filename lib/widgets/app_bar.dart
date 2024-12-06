@@ -43,13 +43,13 @@ class Appbar extends StatelessWidget implements PreferredSizeWidget {
                     highlightColor: Couleur.bleuClair,
                   ),
                 ),
-                largeurEcran <= 700 || largeurEcran > 800
+                largeurEcran <= 600 || largeurEcran > 800
                     ? Container(
                         margin: EdgeInsets.only(left: 0),
-                        height: 40,
-                        width: 40,
+                        height: 36 + largeurEcran * 0.01,
+                        width: 36 + largeurEcran * 0.01,
                         child: Image.asset(
-                          "assets/images/HN_Tech.png",
+                          "assets/images/hn_tech_blanc.png",
                         ),
                       )
                     : SizedBox(),
@@ -58,25 +58,24 @@ class Appbar extends StatelessWidget implements PreferredSizeWidget {
                   onPressed: () {
                     context.push('/catalogue');
                   },
-                  label: largeurEcran > 700
-                      ? Text(
-                          "Catalogue",
-                          style: Texte.entete
-                              .copyWith(fontSize: 12 + largeurEcran * 0.004),
-                        )
+                  label: (largeurEcran <= 600 && largeurEcran > 380) ||
+                          largeurEcran > 700
+                      ? Text("Catalogue", style: Texte.entete(context))
                       : SizedBox(),
                   icon: Icon(Icons.shop_2),
                   style: ButtonStyle(
                       overlayColor: WidgetStatePropertyAll(Couleur.bleuClair),
-                      iconSize: WidgetStatePropertyAll(20 + largeurEcran * 0.01)),
+                      iconSize:
+                          WidgetStatePropertyAll(20 + largeurEcran * 0.01)),
                 ),
                 // Barre de recherche
-                largeurEcran > 700 ? Searchbar() : SizedBox(),
+                largeurEcran > 600 ? Searchbar() : SizedBox(),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     ThemeIcon(),
                     // Affichage de l'email si l'utilisateur est connecté
+<<<<<<< HEAD
                     user != null
                         ? Text(
                             user.email ?? "Email non disponible",
@@ -113,13 +112,44 @@ class Appbar extends StatelessWidget implements PreferredSizeWidget {
                               ),
                             ],
                           ),
+=======
+
+                    PopupMenuButton<String>(
+                      tooltip: user != null ? user.email : "Se connecter",
+                      position: PopupMenuPosition.under,
+                      icon: Icon(Icons.person,
+                          color: user != null ? Couleur.jaune : Colors.white),
+                      onSelected: (value) {
+                        if (value == 'logout') {
+                          FirebaseAuth.instance.signOut();
+                          context.push('/login');
+                        } else if (value == 'profile') {
+                          context.push('/profile');
+                        }
+                      },
+                      itemBuilder: (BuildContext context) => [
+                        PopupMenuItem<String>(
+                          value: 'profile',
+                          child: Text('Mes informations'),
+                        ),
+                        PopupMenuItem<String>(
+                          value: 'logout',
+                          child: Text('Se déconnecter'),
+                        ),
+                        PopupMenuItem<String>(
+                          value: 'login',
+                          child: Text('Se connecter'),
+                        ),
+                      ],
+                    ),
+>>>>>>> 8ddb00c331d3544ce92c1bc76ea901b9083fb344
                     BouttonPanier(),
                   ],
                 ),
               ],
             ),
           ),
-          largeurEcran > 700
+          largeurEcran > 600
               ? Container(
                   height: 36,
                   color: Couleur.bleuFonce,
@@ -129,7 +159,7 @@ class Appbar extends StatelessWidget implements PreferredSizeWidget {
                     children: [
                       Text(
                         "Categories",
-                        style: Texte.entete,
+                        style: Texte.entete(context),
                       ),
                       SizedBox(
                         width: largeurEcran * 0.75,
@@ -148,7 +178,7 @@ class Appbar extends StatelessWidget implements PreferredSizeWidget {
                                         Couleur.bleuClair)),
                                 child: Text(
                                   categorie.nom,
-                                  style: Texte.entete.copyWith(fontSize: 14),
+                                  style: Texte.entete(context),
                                 ));
                           },
                           separatorBuilder: (context, index) => SizedBox(

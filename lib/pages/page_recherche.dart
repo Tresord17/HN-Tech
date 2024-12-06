@@ -33,7 +33,7 @@ class _SearchPageState extends State<PageRecherche> {
       children: [
         Text(
           'Résultats de la recherche "${widget.query}"',
-          style: Texte.titre,
+          style: Texte.titre(context),
         ),
         resultatsRecherche.isEmpty
             ? Text(
