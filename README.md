@@ -1,2 +1,2 @@
 # HN-Tech
-Projet de e-service avec Flutter
+HN Tech est un site de e-Commerce (équipements électroniques) codé avec flutter et Firebase.
